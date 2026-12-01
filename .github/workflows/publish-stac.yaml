@@ -1,8 +1,8 @@
 name: Publish STAC catalog
 
 # Build a static STAC catalog from records/ and sync it to the stac/ prefix of
-# an S3 bucket. Auth is GitHub OIDC, so no AWS keys are stored. Needs these
-# repository variables:
+# an S3 bucket, with the source records beside it under records/. Auth is
+# GitHub OIDC, so no AWS keys are stored. Needs these repository variables:
 #
 #   AWS_ROLE_ARN     role to assume; its trust policy must name this repo's main
 #   AWS_REGION       region of the bucket
@@ -52,7 +52,7 @@ jobs:
       # --checksum compares MD5s, so only files whose content changed are
       # uploaded (the build rewrites every file, so timestamps are useless).
       # sync also deletes collections whose record was deleted; the prefix is
-      # fixed here, so it can never reach anything outside stac/.
+      # fixed here, so it can never reach anything outside stac/ and records/.
       - name: Sync to S3
         env:
           RCLONE_S3_PROVIDER: AWS
@@ -62,3 +62,4 @@ jobs:
         run: |
           sudo apt-get install -y --no-install-recommends rclone
           rclone sync out ":s3:$S3_BUCKET/stac" --checksum -v
+          rclone sync records ":s3:$S3_BUCKET/records" --checksum -v
