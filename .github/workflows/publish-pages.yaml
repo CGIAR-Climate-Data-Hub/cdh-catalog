@@ -1,7 +1,8 @@
 name: Publish catalog
 
 # Build a static STAC catalog from records/ and deploy it to GitHub Pages with
-# the source records beside it:
+# the source records beside it. stac/catalog.json is the catalog's root: its
+# title, description and links are kept, and the collections are added to it.
 #
 #   <pages url>/stac/     the STAC catalog
 #   <pages url>/records/  the source records, as in this repo
@@ -11,7 +12,7 @@ name: Publish catalog
 on:
   push:
     branches: [main]
-    paths: ["records/**"]
+    paths: ["records/**", "stac/**"]
   workflow_dispatch:
 
 permissions:
@@ -40,7 +41,8 @@ jobs:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: |
           uvx --from git+https://github.com/CGIAR-Climate-Data-Hub/cdh-metadata-tools@v0.1.0 \
-            metadata-tools build records pages/stac --base-url "$BASE_URL/stac"
+            metadata-tools build records pages/stac \
+            --catalog stac/catalog.json --base-url "$BASE_URL/stac"
           cp -R records pages/records
 
       - uses: actions/upload-pages-artifact@v5

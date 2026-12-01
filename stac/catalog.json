@@ -1,0 +1,27 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "id": "cgiar-climate-data-hub",
+  "title": "CGIAR Climate Action Data Hub",
+  "description": "Quality-assured climate and agricultural datasets from the CGIAR Climate Action Data Hub, described consistently, openly licensed, and published in cloud-native formats.\n\nEach collection is generated from a metadata record in the cdh-catalog repository. A collection lists the dataset's files, with Items for files split by time or place.",
+  "links": [
+    {
+      "rel": "alternate",
+      "type": "text/html",
+      "href": "https://cgiar-climate-data-hub.github.io/catalog/",
+      "title": "Browse these datasets on the Data Hub"
+    },
+    {
+      "rel": "via",
+      "type": "text/html",
+      "href": "https://github.com/CGIAR-Climate-Data-Hub/cdh-catalog",
+      "title": "Source metadata records"
+    },
+    {
+      "rel": "related",
+      "type": "text/html",
+      "href": "https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/",
+      "title": "CDH metadata standard"
+    }
+  ]
+}
