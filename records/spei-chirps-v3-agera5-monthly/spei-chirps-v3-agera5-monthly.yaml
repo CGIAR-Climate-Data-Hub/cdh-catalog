@@ -1,0 +1,475 @@
+# yaml-language-server: $schema=../../spec/schemas/profiles/cdh.schema.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+created: "2026-11-30"
+updated: "2026-11-30"
+id: spei-chirps-v3-agera5-monthly
+title: Global monthly SPEI (3 to 12 months) at 0.05 degree from CHIRPS v3 and AgERA5 (1981-2026)
+version: "1"
+series:
+  name: Global monthly SPEI, CHIRPS v3 grid (AgERA5 PET)
+description: >-
+  Standardized Precipitation-Evapotranspiration Index (SPEI) for accumulation windows of 3 to 12
+  months (spei_03 to spei_12), global (60 S to 60 N) on the 0.05-degree CHIRPS v3 grid (~5.5 km at
+  the equator), monthly from 1981-01 to 2026-10. It is computed from the monthly climatic water
+  balance: CHIRPS v3.0 daily precipitation (RNL) minus AgERA5 FAO-56 Penman-Monteith reference
+  evapotranspiration (ET0). Short windows (3-6 months) describe seasonal and agricultural drought;
+  long windows (9-12 months) describe longer, hydrological drought. Stored as a cloud-optimized 
+  Zarr v3 datacube, together with the monthly precipitation and ET0 inputs and the fitted
+  distribution parameters. Intended for monitoring and historical analysis of drought and its
+  relationship with ENSO events (El Nino / La Nina).
+resource_type: dataset
+keywords:
+  - SPEI
+  - drought
+  - drought index
+  - climatic water balance
+  - standardized precipitation-evapotranspiration index
+  - ENSO
+  - El Niño
+  - CHIRPS
+  - AgERA5
+  - Zarr
+note: >-
+  Each value is labelled by the last month of its window; spei_NN has no valid values for the first
+  NN-1 months of 1981 (spei_03 starts 1981-03, spei_12 starts 1981-12). Values are relative to the
+  1991-2020 calibration period and clipped to [-3, 3]. Negative values indicate drier-than-normal
+  conditions and positive values wetter-than-normal; values below -1.5 are commonly classed as
+  severe drought and below -2 as extreme drought. Cells with no valid AgERA5 ET0 (coasts, small
+  islands, large lakes) have no SPEI. The latest 6 months are recomputed by updates because CHIRPS
+  revises recent data.
+license: CC-BY-4.0
+access: public
+attribution: >-
+  Contains modified Copernicus Climate Change Service information 2026 (AgERA5) and CHIRPS v3 data
+  from the UCSB Climate Hazards Center.
+contact:
+  - organization: Alliance of Bioversity International and CIAT
+    email: c.barrios@cgiar.org
+    name: Camilo Barrios Pérez
+    orcid: https://orcid.org/0000-0001-8332-8746
+    url: https://alliancebioversityciat.org
+    roles:
+      - licensor
+      - producer
+      - processor
+      - point-of-contact
+      - maintainer
+  - email: Andres.Aguilar@cgiar.org
+    name: Andrés Aguilar Ariza
+    orcid: https://orcid.org/0000-0001-8179-9931
+    organization: Alliance of Bioversity International and CIAT
+    url: https://alliancebioversityciat.org
+    roles:
+      - maintainer
+      - processor
+citation:
+  title: Global monthly SPEI (3 to 12 months) at 0.05 degree from CHIRPS v3 and AgERA5 (1981-2026)
+  authors:
+    - family: Barrios Pérez
+      given: Camilo
+      orcid: https://orcid.org/0000-0001-8332-8746
+  date: "2026"
+  publisher: Alliance of Bioversity International and CIAT
+related_publications:
+  - citation:
+      title: >-
+        A Multiscalar Drought Index Sensitive to Global Warming: The Standardized Precipitation
+        Evapotranspiration Index
+      authors:
+        - family: Vicente-Serrano
+          given: S. M.
+        - family: Beguería
+          given: S.
+        - family: Lopez-Moreno
+          given: J. I.
+      date: "2010"
+      publisher: Journal of Climate
+    doi: 10.1175/2009JCLI2909.1
+spatial:
+  bbox:
+    - -180
+    - -60
+    - 180
+    - 60
+  crs: EPSG:4326
+temporal:
+  update_frequency: irregular
+  end_date: 2026-10
+  start_date: 1981-01
+structures:
+  - name: spei-monthly
+    dimensions:
+      - name: cell
+        type: xy
+        description: >-
+          Regular 0.05-degree grid (~5.5 km at the equator), identical to the CHIRPS v3 grid; 2400 x
+          7200 cells, latitude runs north to south.
+        step: 0.05
+        unit: degree
+      - name: time
+        type: temporal
+        description: Month (first day of the month); for SPEI, the last month of the accumulation window.
+        extent:
+          - 1981-01
+          - 2026-10
+        step: P1M
+      - name: month
+        type: other
+        description: Calendar month (1 = January) of the fitted distribution parameters.
+    variables:
+      - name: spei_03
+        description: >-
+          3-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_03.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_04
+        description: >-
+          4-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_04.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_05
+        description: >-
+          5-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_05.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_06
+        description: >-
+          6-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_06.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_07
+        description: >-
+          7-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_07.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_08
+        description: >-
+          8-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_08.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_09
+        description: >-
+          9-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_09.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_10
+        description: >-
+          10-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_10.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_11
+        description: >-
+          11-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_11.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: spei_12
+        description: >-
+          12-month SPEI, dimensionless, clipped to [-3, 3]. Stored as int16 with scale_factor 0.01;
+          nodata -32768 (decoded to NaN by xarray). Window bounds in time_bnds_12.
+        data_type: int16
+        unit: "1"
+        nodata: -32768
+      - name: precip
+        description: Monthly CHIRPS v3.0 precipitation (RNL); missing if any day of the month is missing.
+        data_type: float32
+        unit: mm
+      - name: pet
+        description: >-
+          Monthly AgERA5 FAO-56 Penman-Monteith reference evapotranspiration, summed on its
+          0.1-degree grid and regridded bilinearly to 0.05 degree.
+        data_type: float32
+        unit: mm
+      - name: spei_03_xi
+        description: >-
+          Generalized logistic location parameter of the 3-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_03_alpha
+        description: >-
+          Generalized logistic scale parameter of the 3-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_03_k
+        description: >-
+          Generalized logistic shape parameter of the 3-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_04_xi
+        description: >-
+          Generalized logistic location parameter of the 4-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_04_alpha
+        description: >-
+          Generalized logistic scale parameter of the 4-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_04_k
+        description: >-
+          Generalized logistic shape parameter of the 4-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_05_xi
+        description: >-
+          Generalized logistic location parameter of the 5-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_05_alpha
+        description: >-
+          Generalized logistic scale parameter of the 5-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_05_k
+        description: >-
+          Generalized logistic shape parameter of the 5-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_06_xi
+        description: >-
+          Generalized logistic location parameter of the 6-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_06_alpha
+        description: >-
+          Generalized logistic scale parameter of the 6-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_06_k
+        description: >-
+          Generalized logistic shape parameter of the 6-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_07_xi
+        description: >-
+          Generalized logistic location parameter of the 7-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_07_alpha
+        description: >-
+          Generalized logistic scale parameter of the 7-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_07_k
+        description: >-
+          Generalized logistic shape parameter of the 7-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_08_xi
+        description: >-
+          Generalized logistic location parameter of the 8-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_08_alpha
+        description: >-
+          Generalized logistic scale parameter of the 8-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_08_k
+        description: >-
+          Generalized logistic shape parameter of the 8-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_09_xi
+        description: >-
+          Generalized logistic location parameter of the 9-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_09_alpha
+        description: >-
+          Generalized logistic scale parameter of the 9-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_09_k
+        description: >-
+          Generalized logistic shape parameter of the 9-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_10_xi
+        description: >-
+          Generalized logistic location parameter of the 10-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_10_alpha
+        description: >-
+          Generalized logistic scale parameter of the 10-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_10_k
+        description: >-
+          Generalized logistic shape parameter of the 10-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_11_xi
+        description: >-
+          Generalized logistic location parameter of the 11-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_11_alpha
+        description: >-
+          Generalized logistic scale parameter of the 11-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_11_k
+        description: >-
+          Generalized logistic shape parameter of the 11-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: spei_12_xi
+        description: >-
+          Generalized logistic location parameter of the 12-month water balance, per cell and
+          calendar month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_12_alpha
+        description: >-
+          Generalized logistic scale parameter of the 12-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: mm
+      - name: spei_12_k
+        description: >-
+          Generalized logistic shape parameter of the 12-month water balance, per cell and calendar
+          month (dims month, lat, lon).
+        data_type: float32
+        unit: "1"
+      - name: time_bnds_03
+        description: Start and end (days since 1980-01-01) of each 3-month window.
+        data_type: int32
+      - name: time_bnds_04
+        description: Start and end (days since 1980-01-01) of each 4-month window.
+        data_type: int32
+      - name: time_bnds_05
+        description: Start and end (days since 1980-01-01) of each 5-month window.
+        data_type: int32
+      - name: time_bnds_06
+        description: Start and end (days since 1980-01-01) of each 6-month window.
+        data_type: int32
+      - name: time_bnds_07
+        description: Start and end (days since 1980-01-01) of each 7-month window.
+        data_type: int32
+      - name: time_bnds_08
+        description: Start and end (days since 1980-01-01) of each 8-month window.
+        data_type: int32
+      - name: time_bnds_09
+        description: Start and end (days since 1980-01-01) of each 9-month window.
+        data_type: int32
+      - name: time_bnds_10
+        description: Start and end (days since 1980-01-01) of each 10-month window.
+        data_type: int32
+      - name: time_bnds_11
+        description: Start and end (days since 1980-01-01) of each 11-month window.
+        data_type: int32
+      - name: time_bnds_12
+        description: Start and end (days since 1980-01-01) of each 12-month window.
+        data_type: int32
+data:
+  - name: zarr
+    description: >-
+      Zarr v3 datacube with all SPEI windows, monthly inputs and fitted parameters. int16/float32,
+      Zstandard level 5, chunks (120 months, 300, 300). Consolidated metadata.
+    locations:
+      - url: >-
+          https://huggingface.co/datasets/CGIAR-CDH/spei-chirps-v3-agera5-monthly/resolve/main/spei-chirps-v3-agera5-monthly.zarr
+        title: Hugging Face (HTTPS)
+    media_type: application/vnd.zarr; version=3
+    file_size: 48000000000
+    processing_steps:
+      - source
+      - spei
+processing:
+  - id: source
+    description: >
+      Daily CHIRPS v3.0 precipitation (RNL) read from the CDH Zarr store (Hugging Face revision
+      17f9c1fb6278) and daily AgERA5 FAO-56 Penman-Monteith ET0 (ReferenceET_PenmanMonteith_FAO56)
+      read from the ECMWF ARCO Zarr store (processed with pragera5 1.3.1, executed 2026-04-10). Both
+      summed to months; AgERA5 monthly ET0 regridded bilinearly from 0.1 to 0.05 degree, with
+      weights renormalised over valid neighbours.
+    derived_from:
+      - title: CHIRPS v3.0 daily RNL, CDH Zarr v3
+        url: https://huggingface.co/datasets/aaguilar90/chirps-v3-daily-rnl
+        version: "3.0"
+      - title: >-
+          AgERA5 - Agrometeorological indicators from 1979 to present derived from reanalysis (ECMWF
+          ARCO store)
+        url: https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators
+        version: pragera5 1.3.1
+  - id: spei
+    description: >
+      Monthly climatic water balance (P - ET0); sums over windows of 3 to 12 months; generalized
+      logistic distribution (the three-parameter log-logistic of the SPEI papers) fitted per cell,
+      window and calendar month over 1991-2020 by unbiased probability-weighted moments (L-moments,
+      Hosking 1990); SPEI is the standard normal quantile of the fitted probability, clipped to [-3,
+      3]. Code: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline
+cdh:
+  domain:
+    - climate
+    - hydrology
+    - agricultural-production
+  usage:
+    intended_uses:
+      - monitoring and historical characterization of agricultural and hydrological drought
+      - analysis of El Nino / La Nina impacts on the water balance
+      - identification of areas and periods with seasonal or multi-season water deficit
+      - regional time series extraction from the cloud (only the needed chunks are read)
+    not_recommended_for:
+      - use: farm- or plot-scale drought assessment
+        reason: >-
+          the ~5.5 km resolution does not capture local variability, and ET0 has 0.1-degree
+          resolution.
+        use_instead: station observations or higher-resolution local data.
+      - use: sub-monthly or flash drought analysis
+        reason: values are monthly.
+        use_instead: daily drought indices (e.g. daily SPEI or EDDI).
+      - use: hyper-arid areas
+        reason: with precipitation near zero most months, the fitted distribution is unstable.
+        use_instead: aridity or rainfall-anomaly indicators.
+      - use: coasts, small islands and large lakes without AgERA5 ET0
+        reason: these cells have no SPEI.
+        use_instead: other ET0 sources or station data.
