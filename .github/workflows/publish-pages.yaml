@@ -1,0 +1,50 @@
+name: Publish catalog
+
+# Build a static STAC catalog from records/ and deploy it to GitHub Pages with
+# the source records beside it:
+#
+#   <pages url>/stac/     the STAC catalog
+#   <pages url>/records/  the source records, as in this repo
+#
+# Needs Pages set to deploy from GitHub Actions (Settings > Pages). When this
+# finishes, dispatch-site.yaml tells the site repo to rebuild.
+on:
+  push:
+    branches: [main]
+    paths: ["records/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write # for the Pages deployment
+
+concurrency: publish-pages # one publish at a time
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+      - id: pages
+        uses: actions/configure-pages@v6
+
+      # Checks every record and the STAC output, so a bad record stops here.
+      - name: Build STAC catalog
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: |
+          uvx --from git+https://github.com/CGIAR-Climate-Data-Hub/cdh-metadata-tools@v0.1.0 \
+            metadata-tools build records pages/stac --base-url "$BASE_URL/stac"
+          cp -R records pages/records
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: pages
+      - id: deploy
+        uses: actions/deploy-pages@v5

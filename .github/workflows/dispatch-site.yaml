@@ -4,9 +4,12 @@ name: Notify site
 # the SITE_DISPATCH_TOKEN secret: a fine-grained PAT for the site repo with
 # "Contents: read and write" permission.
 on:
-  push:
-    branches: [main]
-    paths: ["records/**"]
+  # After the catalog is published, so the site finds the new STAC catalog.
+  # It runs even if the publish failed: the site reads records from this repo,
+  # and only its STAC links need the catalog.
+  workflow_run:
+    workflows: [Publish catalog]
+    types: [completed]
 
 permissions:
   contents: read
