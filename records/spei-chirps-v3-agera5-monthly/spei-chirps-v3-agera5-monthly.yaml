@@ -419,7 +419,7 @@ data:
           https://huggingface.co/datasets/CGIAR-CDH/spei-chirps-v3-agera5-monthly/resolve/main/spei-chirps-v3-agera5-monthly.zarr
         title: Hugging Face (HTTPS)
     media_type: application/vnd.zarr; version=3
-    file_size: 48
+    file_size: 48000000000
     processing_steps:
       - source
       - spei
