@@ -41,7 +41,7 @@ jobs:
       # cdh-metadata-tools has no releases yet, so a commit is pinned.
       - name: Build STAC catalog
         run: |
-          uvx --from git+https://github.com/CGIAR-Climate-Data-Hub/cdh-metadata-tools@6a2361310235141b6f194c5324c9217b56b0a41d \
+          uvx --from git+https://github.com/CGIAR-Climate-Data-Hub/cdh-metadata-tools@2817f491a420127b3dfa4b1e6752d5c9340667ea \
             metadata-tools build records out ${BASE_URL:+--base-url "$BASE_URL/stac"}
 
       - uses: aws-actions/configure-aws-credentials@v4
