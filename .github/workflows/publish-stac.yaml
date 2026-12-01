@@ -7,7 +7,12 @@ name: Publish STAC catalog
 #   AWS_ROLE_ARN     role to assume; its trust policy must name this repo's main
 #   AWS_REGION       region of the bucket
 #   S3_BUCKET        bucket name, e.g. my-bucket
-#   PUBLIC_BASE_URL  public URL of the bucket root, e.g. https://data.example.org
+#
+# Optional:
+#
+#   PUBLIC_BASE_URL  public URL of the bucket root, e.g. https://data.example.org.
+#                    Sets the root catalog's self link; without it the catalog
+#                    is self-contained (relative links only, no stated address).
 on:
   push:
     branches: [main]
@@ -27,7 +32,7 @@ jobs:
     timeout-minutes: 10
     env:
       S3_BUCKET: ${{ vars.S3_BUCKET }}
-      BASE_URL: ${{ vars.PUBLIC_BASE_URL }}/stac
+      BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
@@ -37,7 +42,7 @@ jobs:
       - name: Build STAC catalog
         run: |
           uvx --from git+https://github.com/CGIAR-Climate-Data-Hub/cdh-metadata-tools@6a2361310235141b6f194c5324c9217b56b0a41d \
-            metadata-tools build records out --base-url "$BASE_URL"
+            metadata-tools build records out ${BASE_URL:+--base-url "$BASE_URL/stac"}
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
