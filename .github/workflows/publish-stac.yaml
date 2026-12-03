@@ -23,6 +23,12 @@ name: Publish STAC catalog
 #                    distribution in front of the bucket. Its cached copies of
 #                    stac/ and records/ are cleared after each sync; the role
 #                    needs cloudfront:CreateInvalidation on it.
+#
+# After setting or changing PUBLIC_BASE_URL, run this workflow by hand so the
+# catalog states the new address. The site still reads the GitHub Pages copy
+# (publish-pages.yaml). To move it to this one, set STAC_CATALOG_URL in the site
+# repo (src/site.config.ts) to <PUBLIC_BASE_URL>/stac/catalog.json and name this
+# workflow in dispatch-site.yaml.
 on:
   push:
     branches: [main]

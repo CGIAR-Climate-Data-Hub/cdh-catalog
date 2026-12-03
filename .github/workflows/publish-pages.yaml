@@ -7,17 +7,17 @@ name: Publish catalog
 #   <pages url>/stac/     the STAC catalog
 #   <pages url>/records/  the source records, as in this repo
 #
-# Needs Pages set to deploy from GitHub Actions (Settings > Pages).
+# Needs Pages set to deploy from GitHub Actions (Settings > Pages). When this
+# finishes, dispatch-site.yaml tells the site repo to rebuild.
 #
-# Switched off: the catalog is published to S3 by publish-stac.yaml. Pages
-# gzips the items.parquet files, so browser readers cannot fetch them in parts.
-# Kept for anyone who wants a Pages copy and does not need those files read in
-# a browser. It still runs by hand. To switch it back on, restore the push
-# trigger below and point dispatch-site.yaml at whichever catalog the site reads.
+# Pages gzips the items.parquet files, so browser readers cannot fetch them in
+# parts. publish-stac.yaml publishes the same catalog to S3 for that reason.
+# This copy stays live until the site reads the S3 one; after that, comment
+# out the push trigger below to keep this workflow for running by hand.
 on:
-  # push:
-  #   branches: [main]
-  #   paths: ["records/**", "stac/**"]
+  push:
+    branches: [main]
+    paths: ["records/**", "stac/**"]
   workflow_dispatch:
 
 permissions:

@@ -8,7 +8,7 @@ on:
   # It runs even if the publish failed: the site reads records from this repo,
   # and only its STAC links need the catalog.
   workflow_run:
-    workflows: [Publish STAC catalog]
+    workflows: [Publish catalog]
     types: [completed]
 
 permissions:
