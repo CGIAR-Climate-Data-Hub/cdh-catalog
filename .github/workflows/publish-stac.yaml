@@ -3,8 +3,9 @@ name: Publish STAC catalog
 # Build a static STAC catalog from records/ and sync it to the stac/ prefix of
 # an S3 bucket, with the source records beside it under records/.
 # stac/catalog.json is the catalog's root: its title, description and links are
-# kept, and the collections are added to it. S3 rather than GitHub Pages because
-# Pages gzips the items.parquet files, which stops browsers reading them in parts.
+# kept, and the collections are added to it. The bucket is served to the public
+# through CloudFront. S3 rather than GitHub Pages because Pages gzips the
+# items.parquet files, which stops browsers reading them in parts.
 #
 # Auth is GitHub OIDC, so no AWS keys are stored. Needs these repository variables:
 #
@@ -14,9 +15,14 @@ name: Publish STAC catalog
 #
 # Optional:
 #
-#   PUBLIC_BASE_URL  public URL of the bucket root, e.g. https://data.example.org.
-#                    Sets the root catalog's self link; without it the catalog
-#                    is self-contained (relative links only, no stated address).
+#   PUBLIC_BASE_URL  public URL of the bucket root, the CloudFront address, e.g.
+#                    https://data.example.org. Sets the root catalog's self link;
+#                    without it the catalog is self-contained (relative links
+#                    only, no stated address).
+#   CLOUDFRONT_DISTRIBUTION_ID
+#                    distribution in front of the bucket. Its cached copies of
+#                    stac/ and records/ are cleared after each sync; the role
+#                    needs cloudfront:CreateInvalidation on it.
 on:
   push:
     branches: [main]
@@ -67,3 +73,11 @@ jobs:
           sudo apt-get install -y --no-install-recommends rclone
           rclone sync out ":s3:$S3_BUCKET/stac" --checksum -v
           rclone sync records ":s3:$S3_BUCKET/records" --checksum -v
+
+      # Otherwise CloudFront keeps serving the old files until its cache expires.
+      - name: Clear the CloudFront cache
+        if: vars.CLOUDFRONT_DISTRIBUTION_ID != ''
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/stac/*" "/records/*"
