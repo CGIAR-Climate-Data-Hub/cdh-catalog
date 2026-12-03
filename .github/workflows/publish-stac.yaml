@@ -1,8 +1,12 @@
 name: Publish STAC catalog
 
 # Build a static STAC catalog from records/ and sync it to the stac/ prefix of
-# an S3 bucket, with the source records beside it under records/. Auth is
-# GitHub OIDC, so no AWS keys are stored. Needs these repository variables:
+# an S3 bucket, with the source records beside it under records/.
+# stac/catalog.json is the catalog's root: its title, description and links are
+# kept, and the collections are added to it. S3 rather than GitHub Pages because
+# Pages gzips the items.parquet files, which stops browsers reading them in parts.
+#
+# Auth is GitHub OIDC, so no AWS keys are stored. Needs these repository variables:
 #
 #   AWS_ROLE_ARN     role to assume; its trust policy must name this repo's main
 #   AWS_REGION       region of the bucket
@@ -16,7 +20,7 @@ name: Publish STAC catalog
 on:
   push:
     branches: [main]
-    paths: ["records/**"]
+    paths: ["records/**", "stac/**"]
   workflow_dispatch:
 
 permissions:
@@ -41,7 +45,8 @@ jobs:
       - name: Build STAC catalog
         run: |
           uvx --from git+https://github.com/CGIAR-Climate-Data-Hub/cdh-metadata-tools@v0.1.0 \
-            metadata-tools build records out ${BASE_URL:+--base-url "$BASE_URL/stac"}
+            metadata-tools build records out \
+            --catalog stac/catalog.json ${BASE_URL:+--base-url "$BASE_URL/stac"}
 
       - uses: aws-actions/configure-aws-credentials@v4
         with:
