@@ -1,0 +1,27 @@
+{
+  "type": "Catalog",
+  "stac_version": "1.1.0",
+  "id": "cgiar-climate-data-hub",
+  "title": "CGIAR Climate Action Data Hub",
+  "description": "Climate and climate-adjacent datasets cataloged by the CGIAR Climate Action Data Hub. They come from CGIAR and partner organizations, alongside external datasets widely used by the research and data community.\n\nSome datasets are hosted by the Hub and others stay with their providers. All are described with the same metadata standard. Where access could be improved, the Hub hosts cloud-optimized copies (Zarr, Cloud Optimized GeoTIFF, Parquet). Otherwise the files are as the provider publishes them. Each dataset carries the license its producer released it under, so check it before you use the data.\n\nThis is the Hub's catalog as STAC. Each Collection is generated from a metadata record in the cdh-catalog repository and lists the dataset's files, with Items for files split by time or place. Only datasets with a spatial extent are included. The full catalog is on the Hub website.",
+  "links": [
+    {
+      "rel": "alternate",
+      "type": "text/html",
+      "href": "https://cgiar-climate-data-hub.github.io/catalog/",
+      "title": "Browse these datasets on the Data Hub"
+    },
+    {
+      "rel": "via",
+      "type": "text/html",
+      "href": "https://github.com/CGIAR-Climate-Data-Hub/cdh-catalog",
+      "title": "Source metadata records"
+    },
+    {
+      "rel": "related",
+      "type": "text/html",
+      "href": "https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/",
+      "title": "CDH metadata standard"
+    }
+  ]
+}
