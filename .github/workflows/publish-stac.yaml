@@ -1,0 +1,89 @@
+name: Publish STAC catalog
+
+# Build a static STAC catalog from records/ and sync it to the stac/ prefix of
+# an S3 bucket, with the source records beside it under records/.
+# stac/catalog.json is the catalog's root: its title, description and links are
+# kept, and the collections are added to it. The bucket is served to the public
+# through CloudFront. S3 rather than GitHub Pages because Pages gzips the
+# items.parquet files, which stops browsers reading them in parts.
+#
+# Auth is GitHub OIDC, so no AWS keys are stored. Needs these repository variables:
+#
+#   AWS_ROLE_ARN     role to assume; its trust policy must name this repo's main
+#   AWS_REGION       region of the bucket
+#   S3_BUCKET        bucket name, e.g. my-bucket
+#
+# Optional:
+#
+#   PUBLIC_BASE_URL  public URL of the bucket root, the CloudFront address, e.g.
+#                    https://data.example.org. Sets the root catalog's self link;
+#                    without it the catalog is self-contained (relative links
+#                    only, no stated address).
+#   CLOUDFRONT_DISTRIBUTION_ID
+#                    distribution in front of the bucket. Its cached copies of
+#                    stac/ and records/ are cleared after each sync; the role
+#                    needs cloudfront:CreateInvalidation on it.
+#
+# After setting or changing PUBLIC_BASE_URL, run this workflow by hand so the
+# catalog states the new address. The site still reads the GitHub Pages copy
+# (publish-pages.yaml). To move it to this one, set STAC_CATALOG_URL in the site
+# repo (src/site.config.ts) to <PUBLIC_BASE_URL>/stac/catalog.json and name this
+# workflow in dispatch-site.yaml.
+on:
+  push:
+    branches: [main]
+    paths: ["records/**", "stac/**"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # for the OIDC token
+
+concurrency: publish-stac # one publish at a time
+
+jobs:
+  publish:
+    if: vars.AWS_ROLE_ARN != '' # skipped until AWS is set up
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      S3_BUCKET: ${{ vars.S3_BUCKET }}
+      BASE_URL: ${{ vars.PUBLIC_BASE_URL }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+
+      # Checks every record and the STAC output, so a bad record stops here.
+      - name: Build STAC catalog
+        run: |
+          uvx --from git+https://github.com/CGIAR-Climate-Data-Hub/cdh-metadata-tools@v0.1.0 \
+            metadata-tools build records out \
+            --catalog stac/catalog.json ${BASE_URL:+--base-url "$BASE_URL/stac"}
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      # --checksum compares MD5s, so only files whose content changed are
+      # uploaded (the build rewrites every file, so timestamps are useless).
+      # sync also deletes collections whose record was deleted; the prefix is
+      # fixed here, so it can never reach anything outside stac/ and records/.
+      - name: Sync to S3
+        env:
+          RCLONE_S3_PROVIDER: AWS
+          RCLONE_S3_ENV_AUTH: true
+          RCLONE_S3_REGION: ${{ vars.AWS_REGION }}
+          RCLONE_S3_NO_CHECK_BUCKET: true # the role can't create buckets
+        run: |
+          sudo apt-get install -y --no-install-recommends rclone
+          rclone sync out ":s3:$S3_BUCKET/stac" --checksum -v
+          rclone sync records ":s3:$S3_BUCKET/records" --checksum -v
+
+      # Otherwise CloudFront keeps serving the old files until its cache expires.
+      - name: Clear the CloudFront cache
+        if: vars.CLOUDFRONT_DISTRIBUTION_ID != ''
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}" \
+            --paths "/stac/*" "/records/*"

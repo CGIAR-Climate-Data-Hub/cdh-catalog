@@ -9,6 +9,11 @@ name: Publish catalog
 #
 # Needs Pages set to deploy from GitHub Actions (Settings > Pages). When this
 # finishes, dispatch-site.yaml tells the site repo to rebuild.
+#
+# Pages gzips the items.parquet files, so browser readers cannot fetch them in
+# parts. publish-stac.yaml publishes the same catalog to S3 for that reason.
+# This copy stays live until the site reads the S3 one; after that, comment
+# out the push trigger below to keep this workflow for running by hand.
 on:
   push:
     branches: [main]
