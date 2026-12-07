@@ -1,0 +1,301 @@
+# yaml-language-server: $schema=../../spec/schemas/profiles/cdh.schema.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+created: "2026-12-05"
+updated: "2026-12-07"
+id: heatwaves-tmin-chirts-era5-monthly
+title: Global monthly night-time heatwave indicators at 0.05 degree from CHIRTS-ERA5 Tmin (1981-2026)
+version: "1"
+series:
+  name: Global monthly heatwave indicators, CHIRTS-ERA5 (CHIRPS v3 grid)
+description: >-
+  Monthly night-time heatwave indicators from CHIRTS-ERA5 daily minimum temperature (Tmin), global
+  (60 S to 60 N) on the 0.05-degree CHIRPS v3 grid (~5.5 km at the equator), from 1981-01 to
+  2026-10. For each cell, three thresholds are the 80th, 85th and 90th percentiles of all daily Tmin
+  values in 1991-2020 (one value per cell for the whole year). For each threshold and month the cube
+  gives the number of warm nights above it, the number of night-time heatwave spells (at least 3
+  consecutive nights above the threshold), and their mean and maximum length. Stored as a
+  cloud-optimized Zarr v3 datacube on the same grid and chunks as the CDH SPEI and SPI cubes,
+  together with the thresholds. Intended for mapping where and when extreme night-time heat occurred
+  and how its frequency changes over time, for agriculture, health and climate-variability studies.
+resource_type: dataset
+keywords:
+  - heatwave
+  - extreme temperature
+  - warm nights
+  - minimum temperature
+  - percentile threshold
+  - CHIRTS-ERA5
+  - climate variability
+  - Zarr
+note: >-
+  Thresholds use one value per cell for the whole year (percentile type 7 over all 1991-2020 days),
+  so at mid-latitudes most exceedances occur in the warm season, and in the hottest months of some
+  regions nearly every night exceeds the threshold, so the count saturates. Exceedance is strict
+  (Tmin > threshold, with values in 0.1 degC steps). A spell is at least 3 consecutive nights above
+  the threshold; spells are cut at month ends, so a spell crossing two months is counted in each
+  month with the nights it has there. Inside 1991-2020 about 20, 15 and 10 % of nights exceed the
+  p80, p85 and p90 thresholds by construction; outside the baseline the share is slightly inflated
+  (base-period effect). A few cells have physically implausible values in the CHIRTS-ERA5 input
+  (about 100 cells in Fiji east of 180 degrees and single coastal cells in southeast Alaska, Gujarat
+  and the Sulu Archipelago), which give unrealistic thresholds; these come from the source files.
+  Coastal cells in the Gulf of Fonseca (Central America) also show implausibly high Tmin values in
+  CHIRTS-ERA5 in 2026.
+license: CC-BY-4.0
+access: public
+attribution: >-
+  CHIRTS-ERA5 temperature by the Climate Hazards Center, UC Santa Barbara, licensed under CC BY 4.0
+  (https://www.chc.ucsb.edu/data/chirts-era5).
+contact:
+  - organization: Alliance of Bioversity International and CIAT
+    email: c.barrios@cgiar.org
+    url: https://alliancebioversityciat.org
+    roles:
+      - licensor
+      - producer
+      - processor
+      - point-of-contact
+      - maintainer
+    name: Camilo Barrios Pérez
+    orcid: https://orcid.org/0000-0001-8332-8746
+  - email: Andres.Aguilar@cgiar.org
+    name: Andrés Aguilar Ariza
+    orcid: https://orcid.org/0000-0001-8179-9931
+    organization: Alliance of Bioversity International and CIAT
+    roles:
+      - producer
+      - processor
+      - maintainer
+citation:
+  title: Global monthly night-time heatwave indicators at 0.05 degree from CHIRTS-ERA5 Tmin (1981-2026)
+  authors:
+    - family: Barrios Pérez
+      given: Camilo
+      orcid: https://orcid.org/0000-0001-8332-8746
+    - family: Aguilar-Ariza
+      given: Andrés
+      orcid: https://orcid.org/0000-0001-8179-9931
+  date: "2026"
+  publisher: Alliance of Bioversity International and CIAT
+related_publications:
+  - citation:
+      title: >-
+        Development and validation of the CHIRTS-daily quasi-global high-resolution daily
+        temperature data set
+      authors:
+        - family: Verdin
+          given: A.
+        - family: Funk
+          given: C.
+        - family: Peterson
+          given: P.
+        - family: Landsfeld
+          given: M.
+        - family: Tuholske
+          given: C.
+        - family: Grace
+          given: K.
+      date: "2020"
+      publisher: Scientific Data
+    doi: 10.1038/s41597-020-00643-7
+  - citation:
+      title: On the measurement of heat waves
+      authors:
+        - family: Perkins
+          given: S. E.
+        - family: Alexander
+          given: L. V.
+      date: "2013"
+      publisher: Journal of Climate
+    doi: 10.1175/JCLI-D-12-00383.1
+spatial:
+  bbox:
+    - -180
+    - -60
+    - 180
+    - 60
+  crs: EPSG:4326
+temporal:
+  update_frequency: irregular
+  start_date: 1981-01
+  end_date: 2026-10
+structures:
+  - name: heatwaves-monthly
+    dimensions:
+      - name: cell
+        type: xy
+        description: >-
+          Regular 0.05-degree grid (~5.5 km at the equator), identical to the CHIRPS v3 grid; 2400 x
+          7200 cells, latitude runs north to south.
+        step: 0.05
+        unit: degree
+      - name: time
+        type: temporal
+        description: Calendar month (first day of the month).
+        extent:
+          - 1981-01
+          - 2026-10
+        step: P1M
+    variables:
+      - name: tmin_exceed_days_p80
+        description: >-
+          Number of warm nights in the month with Tmin above the p80 threshold. uint8; 255 = no data
+          (decoded to NaN by xarray).
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_spell_count_p80
+        description: >-
+          Number of night-time heatwave spells in the month (at least 3 consecutive nights above the
+          p80 threshold, cut at month ends). uint8; 255 = no data.
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_spell_mean_p80
+        description: >-
+          Mean length of the month's night-time heatwave spells above the p80 threshold, to 0.1 day;
+          0 when there is no spell. Stored as uint16 with scale_factor 0.1; 65535 = no data.
+        data_type: uint16
+        unit: days
+        nodata: 65535
+      - name: tmin_spell_max_p80
+        description: >-
+          Length of the month's longest night-time heatwave spell above the p80 threshold; 0 when
+          there is no spell. uint8; 255 = no data.
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_threshold_p80
+        description: >-
+          p80 of all daily Tmin values in 1991-2020 for the cell (percentile type 7), one value for
+          the whole year (dims lat, lon).
+        data_type: float32
+        unit: degC
+      - name: tmin_exceed_days_p85
+        description: >-
+          Number of warm nights in the month with Tmin above the p85 threshold. uint8; 255 = no data
+          (decoded to NaN by xarray).
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_spell_count_p85
+        description: >-
+          Number of night-time heatwave spells in the month (at least 3 consecutive nights above the
+          p85 threshold, cut at month ends). uint8; 255 = no data.
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_spell_mean_p85
+        description: >-
+          Mean length of the month's night-time heatwave spells above the p85 threshold, to 0.1 day;
+          0 when there is no spell. Stored as uint16 with scale_factor 0.1; 65535 = no data.
+        data_type: uint16
+        unit: days
+        nodata: 65535
+      - name: tmin_spell_max_p85
+        description: >-
+          Length of the month's longest night-time heatwave spell above the p85 threshold; 0 when
+          there is no spell. uint8; 255 = no data.
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_threshold_p85
+        description: >-
+          p85 of all daily Tmin values in 1991-2020 for the cell (percentile type 7), one value for
+          the whole year (dims lat, lon).
+        data_type: float32
+        unit: degC
+      - name: tmin_exceed_days_p90
+        description: >-
+          Number of warm nights in the month with Tmin above the p90 threshold. uint8; 255 = no data
+          (decoded to NaN by xarray).
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_spell_count_p90
+        description: >-
+          Number of night-time heatwave spells in the month (at least 3 consecutive nights above the
+          p90 threshold, cut at month ends). uint8; 255 = no data.
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_spell_mean_p90
+        description: >-
+          Mean length of the month's night-time heatwave spells above the p90 threshold, to 0.1 day;
+          0 when there is no spell. Stored as uint16 with scale_factor 0.1; 65535 = no data.
+        data_type: uint16
+        unit: days
+        nodata: 65535
+      - name: tmin_spell_max_p90
+        description: >-
+          Length of the month's longest night-time heatwave spell above the p90 threshold; 0 when
+          there is no spell. uint8; 255 = no data.
+        data_type: uint8
+        unit: "1"
+        nodata: 255
+      - name: tmin_threshold_p90
+        description: >-
+          p90 of all daily Tmin values in 1991-2020 for the cell (percentile type 7), one value for
+          the whole year (dims lat, lon).
+        data_type: float32
+        unit: degC
+data:
+  - name: zarr
+    description: >-
+      Zarr v3 datacube with the monthly night-time heatwave indicators and thresholds for p80, p85
+      and p90. Zstandard level 5, chunks (120 months, 300, 300), consolidated metadata.
+    locations:
+      - url: >-
+          https://huggingface.co/datasets/CGIAR-CDH/heatwaves-tmin-chirts-era5-monthly/resolve/main/heatwaves-tmin-chirts-era5-monthly.zarr
+        title: Hugging Face (HTTPS)
+    media_type: application/vnd.zarr; version=3
+    file_size: 2680000000
+    processing_steps:
+      - source
+      - heatwaves
+processing:
+  - id: source
+    description: >
+      Daily CHIRTS-ERA5 Tmin read from the CDH Zarr store (Hugging Face revision 828b1959e623),
+      1981-01-01 to 2026-10-31, on the CHIRPS v3 0.05-degree grid (same cell centres as CHIRTS).
+    derived_from:
+      - title: CHIRTS-ERA5 daily, CDH Zarr v3
+        url: https://huggingface.co/datasets/CGIAR-CDH/chirts-era5-daily
+  - id: heatwaves
+    description: >
+      Per cell, p80, p85 and p90 thresholds from all daily Tmin values in 1991-2020 (percentile type
+      7, one value for the whole year). Per month: nights with Tmin strictly above each threshold;
+      spells of at least 3 consecutive such nights, cut at month ends (number, mean length to 0.1
+      day, maximum length). Monthly updates keep the thresholds fixed. Code:
+      https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline
+cdh:
+  domain:
+    - climate
+    - agricultural-production
+    - adaptation
+  usage:
+    intended_uses:
+      - mapping where and when extreme night-time heat occurred
+      - monitoring the frequency and length of night-time heatwaves month by month
+      - >-
+        climate-variability and ENSO studies, together with the CDH SPEI and SPI cubes and the
+        day-time heatwave cube on the same grid
+      - regional time series extraction from the cloud (only the needed chunks are read)
+    not_recommended_for:
+      - use: attribution of long-term warming trends
+        reason: >-
+          exceedance rises after 2010, which may include drift in the ERA5-based input as well as
+          real warming.
+        use_instead: homogenized station records or dedicated trend datasets.
+      - use: farm- or plot-scale heat assessment
+        reason: the ~5.5 km resolution does not capture local variability.
+        use_instead: station observations or higher-resolution local data.
+      - use: sub-daily heat or heat stress combining humidity
+        reason: values are based on daily minimum temperature only.
+        use_instead: hourly reanalysis or heat-stress indices (e.g. wet-bulb or UTCI).
+      - use: >-
+          cells with implausible CHIRTS-ERA5 values (Fiji east of 180 degrees, a few coastal cells,
+          Gulf of Fonseca coast)
+        reason: the input temperatures there are unrealistic.
+        use_instead: other temperature sources or station data.
