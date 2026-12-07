@@ -12,7 +12,7 @@ jobs:
   # Validate only the records changed in this PR. Each record is checked with
   # the release its cdh_schema_version names, so mixed versions are fine.
   validate:
-    uses: CGIAR-Climate-Data-Hub/cdh-metadata-standard/.github/workflows/validate-records.yaml@v0.4.0
+    uses: CGIAR-Climate-Data-Hub/cdh-metadata-standard/.github/workflows/validate-records.yaml@v0.5.0
     with:
       path: records
       changed-only: true

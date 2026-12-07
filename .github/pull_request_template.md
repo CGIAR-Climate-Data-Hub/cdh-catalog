@@ -12,6 +12,7 @@ the record prior to submission.
 
 ## Checklist
 
+- [ ] This PR only adds/modifies one new dataset/record
 - [ ] Full record has been reviewed and approved by the human author
 - [ ] `cdh_schema_version` is the latest release of the standard, or the reason it isn't is noted below
 - [ ] Links resolve (the Check links job will flag any that don't)
