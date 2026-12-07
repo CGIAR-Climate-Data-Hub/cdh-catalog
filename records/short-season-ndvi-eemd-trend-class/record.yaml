@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.json
+cdh_schema_version: v0.5.0
+extensions:
+- https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+id: short-season-ndvi-eemd-trend-class
+version: '1'
+title: Short-Season NDVI EEMD Trend Class for the Lake Victoria Basin (1997-2024)
+description: Ensemble empirical mode decomposition (EEMD) trend-classification map for short-season NDVI (September-December)
+  over the Lake Victoria Basin, derived from bimonthly Landsat NDVI composites for 1997-2024. The raster classifies each
+  pixel into one of four productivity trajectory classes.
+license: CC-BY-4.0
+resource_type: dataset
+access: public
+note: The source file is stored with Git LFS; the media.githubusercontent.com URL serves the actual GeoTIFF rather than
+  the Git LFS pointer returned by raw.githubusercontent.com.
+created: '2026-12-07'
+updated: '2026-12-07'
+keywords:
+- NDVI
+- EEMD
+- trend classification
+- Lake Victoria Basin
+- land degradation neutrality
+- Landsat
+contact:
+- organization: International Institute of Tropical Agriculture (IITA)
+  name: Francis Muthoni
+  email: f.muthoni@cgiar.org
+  roles:
+  - licensor
+  - producer
+  - maintainer
+citation:
+  title: Land Degradation Neutrality in the Lake Victoria Basin
+  authors:
+  - organization: International Institute of Tropical Agriculture (IITA)
+  date: '2026'
+  publisher: GitHub
+  url: https://github.com/IITA-UUwp2/Land-Degradation-Neutrality-in-LVB
+spatial:
+  bbox:
+  - 33.90975
+  - -1.88775
+  - 35.8535
+  - 1.26425
+  crs: EPSG:4326
+  geography:
+  - lake-victoria-basin
+temporal:
+  start_date: '1997'
+  end_date: '2024'
+  update_frequency: irregular
+structures:
+- name: trend_class
+  dimensions:
+  - name: cell
+    type: xy
+    step: 0.00025
+    unit: degree
+    description: NDVI analysis grid cell (approximately 25 m at the equator).
+  variables:
+  - name: class
+    description: EEMD productivity trajectory class per pixel.
+    data_type: integer
+    nodata: NaN
+    categories:
+    - value: 1
+      label: Monotonic decrease
+    - value: 2
+      label: Monotonic increase
+    - value: 3
+      label: Increase to decrease
+    - value: 4
+      label: Decrease to increase
+cdh:
+  domain:
+  - land
+data:
+- name: short-season-eemd-trend-class
+  description: Short-season (September-December) NDVI EEMD trend-class GeoTIFF.
+  locations:
+  - url: https://media.githubusercontent.com/media/IITA-UUwp2/Land-Degradation-Neutrality-in-LVB/main/results/ndvi/nonlinear/short_season_EEMD_trend_class.tif
+  media_type: image/tiff
