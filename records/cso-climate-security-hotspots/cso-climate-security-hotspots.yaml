@@ -418,7 +418,7 @@ processing:
       - title: DMSP-OLS Nighttime Lights Time Series v4
         url: https://developers.google.com/earth-engine/datasets/catalog/NOAA_DMSP-OLS_NIGHTTIME_LIGHTS
       - title: Global Estimated Net Migration Grids by Decade v1
-        url: https://sedac.ciesin.columbia.edu/data/set/popdynamics-global-est-net-migration-grids-1970-2000
+        url: https://doi.org/10.7927/H4319SVC
       - title: Relative Wealth Index
         url: https://data.humdata.org/dataset/relative-wealth-index
       - title: WorldPop dependency ratios
@@ -428,7 +428,7 @@ processing:
       - title: MODIS MOD17A3HGF v006 net primary production
         url: https://developers.google.com/earth-engine/datasets/catalog/MODIS_006_MOD17A3HGF
       - title: FEWS NET food security classification
-        url: https://fews.net/fews-data/333
+        url: https://fews.net/data/acute-food-insecurity
       - title: FAO Gridded Livestock of the World
         url: https://www.fao.org/livestock-systems/global-distributions/en/
       - title: Hansen Global Forest Change v1.8 (2000-2020)
