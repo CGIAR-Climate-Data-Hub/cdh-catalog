@@ -1,0 +1,722 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.json
+# DRAFT for review by the Alliance's climate security team: the cut-down version, with yes/no
+# vulnerability flags instead of indicator values. The 13 file URLs are TODO until the files are hosted.
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+id: cso-climate-security-hotspots
+version: "1"
+title: "Climate Security Observatory: Climate-Conflict Hotspot Grids for 13 Countries"
+description:
+  One grid per country, for Burkina Faso, Ethiopia, Guatemala, Kenya, Mali, Niger, Nigeria, Philippines,
+  Senegal, Sudan, Uganda, Zambia and Zimbabwe, of the cells where conflict events have been recorded. Each cell has
+  a conflict cluster, a climate cluster and yes/no socio-economic vulnerability flags. It is the processed layer behind
+  the 'where' hotspot map of the CGIAR Climate Security Observatory, for locating areas where climate stress, conflict
+  and vulnerability coincide within a country.
+license: CC-BY-4.0
+attribution:
+  "Contains data derived from ACLED (Armed Conflict Location & Event Data), accessed on 2 April 2021
+  and 9 May 2023. www.acleddata.com. ACLED events were aggregated to grid cells and grouped into three conflict
+  clusters (Limited, Moderate, High); no event counts or event records are included. Vulnerability flags derived
+  from IHME local-burden-of-disease grids (Source: Institute for Health Metrics and Evaluation) and from the Relative
+  Wealth Index by Meta Data for Good; their values are not included."
+resource_type: dataset
+note:
+  "Only cells with at least one recorded conflict event are included, so the grid does not cover the whole country.
+  Every file has the same columns; a column a country did not use is null throughout its file. Semicolon-separated
+  text columns hold several values for one cell. Columns named with a percentile threshold (_thr..._perc...) are
+  yes/no flags; the indicator values are not included. Clusters and thresholds are set per country, so compare cells
+  within a country, not across countries. The time span covers all inputs, from 1970 (migration) to 2022 (ACLED)."
+created: "2026-10-10"
+updated: "2026-12-17"
+keywords:
+  - climate security
+  - conflict hotspots
+  - climate-conflict nexus
+  - Climate Security Observatory
+  - CSO
+  - fragility
+  - vulnerability
+series:
+  name: Climate Security Observatory
+  url: https://cso.cgiar.org/
+contact:
+  - name: Grazia Pacillo
+    organization: Alliance of Bioversity International and CIAT
+    email: g.pacillo@cgiar.org
+    roles:
+      - maintainer
+  - organization: Alliance of Bioversity International and CIAT
+    url: https://alliancebioversityciat.org
+    roles:
+      - licensor
+      - producer
+      - point-of-contact
+  - organization: SCiO P.C.
+    roles:
+      - processor
+citation:
+  title: "Climate Security Observatory: Climate-Conflict Hotspot Grids for 13 Countries"
+  authors:
+    - organization: Alliance of Bioversity International and CIAT
+  date: "2026"
+  publisher: CGIAR Climate Security Observatory
+  url: https://cso.cgiar.org/
+spatial:
+  bbox: # one box per country; the countries are far apart
+    - [-5.5189, 9.4011, 2.2811, 15.2011] # Burkina Faso
+    - [33.0015, 3.3988, 45.6015, 14.7988] # Ethiopia
+    - [-92.2224, 13.7383, -88.4224, 17.3383] # Guatemala
+    - [33.9096, -4.7204, 41.9096, 5.0796] # Kenya
+    - [-12.2389, 10.1595, 3.9611, 22.7595] # Mali
+    - [0.1663, 11.897, 14.1663, 23.297] # Niger
+    - [2.6684, 4.2704, 14.6684, 13.8704] # Nigeria
+    - [117.5283, 4.5869, 126.7283, 18.5869] # Philippines
+    - [-17.5432, 12.3079, -11.7432, 16.7079] # Senegal
+    - [21.8389, 9.4791, 38.4389, 22.0791] # Sudan
+    - [29.5715, -1.4821, 34.9715, 3.9179] # Uganda
+    - [21.9994, -17.8795, 33.5994, -8.2795] # Zambia
+    - [25.637, -22.4203, 33.037, -15.6203] # Zimbabwe
+  crs: EPSG:4326
+  geography:
+    - burkina-faso
+    - ethiopia
+    - guatemala
+    - kenya
+    - mali
+    - niger
+    - nigeria
+    - philippines
+    - senegal
+    - sudan
+    - uganda
+    - zambia
+    - zimbabwe
+temporal:
+  start_date: "1970"
+  end_date: "2022"
+structures:
+  - name: hotspots
+    geometry_column: geometry
+    dimensions:
+      - name: id
+        type: location
+        description:
+          Identifier of the grid cell, unique within this file. Cells are 0.2 x 0.2 degree squares (about 22 km a side)
+          stored as polygons; the CSO documentation calls them megapixels and lists their size as '20 km2'.
+        data_type: int32
+    variables:
+      - name: conflict_clust_label
+        description: Label of the conflict cluster the cell belongs to.
+        data_type: string
+        categories:
+          - value: High conflict
+            label: High conflict
+          - value: Limited conflict
+            label: Limited conflict
+          - value: Moderate conflict
+            label: Moderate conflict
+        note:
+          Clusters of ACLED events 1997-2022, by number of events, fatalities, event types, sub-event types and actors;
+          those counts are not included.
+      - name: conflict_clust_short_label
+        description: Short label of the conflict cluster.
+        data_type: string
+        categories:
+          - value: High
+            label: High
+          - value: Limited
+            label: Limited
+          - value: Moderate
+            label: Moderate
+      - name: clim_cluster_order
+        description: Order of the climate cluster, meant only for ordering the cluster labels in a plot legend.
+        data_type: int32
+      - name: clim_cluster_short_label
+        description: Label of the climate cluster the cell belongs to.
+        data_type: string
+        note: Clusters are made per country, so cluster numbers and labels differ between countries.
+      - name: clim_cluster_text_description
+        description:
+          Long text description of the climate cluster for its six most important climate variables. Same text for every
+          cell of a cluster.
+        data_type: string
+      - name: ip_all_category
+        description:
+          "Names of the vulnerability classifications found in the cell, semicolon-separated: Inequality (I), Low
+          productivity (LP), Undernutrition (U), Resources scarcity (RS), Migration (M) and their combinations, such as
+          I+U. Null when none applies."
+        data_type: string
+      - name: NAME_1
+        description: Name(s) of the admin level 1 unit(s) the cell overlaps, semicolon-separated.
+        data_type: string
+        note: The boundary dataset is not named in the CSO documentation; the column names follow the GADM convention.
+      - name: NAME_2
+        description: Name(s) of the admin level 2 unit(s) the cell overlaps, semicolon-separated.
+        data_type: string
+      - name: NAME_3
+        description: Name(s) of the admin level 3 unit(s) the cell overlaps, semicolon-separated.
+        data_type: string
+        note: Used only for Burkina Faso, Ethiopia, Kenya, Mali, Niger, Senegal, Sudan and Uganda.
+      - name: climvar_medn_prec
+        description: Median of the annual precipitation. From CHIRPS, 1981-2019/2020.
+        data_type: float64
+        unit: mm
+        note: Not used for Philippines.
+      - name: climvar_cvar_prec
+        description: Coefficient of variation of the annual precipitation. From CHIRPS, 1981-2019/2020.
+        data_type: float64
+        unit: "1"
+        note: Used only for Nigeria, Philippines, Uganda and Zambia.
+      - name: climvar_trnd_prec
+        description: Sen's slope trend of the annual precipitation. From CHIRPS, 1981-2019/2020.
+        data_type: float64
+        unit: mm year-1
+        note: Used only for Philippines.
+      - name: climvar_CV_median
+        description:
+          Median of the coefficient of variation of daily rainfall within rainy seasons. From CHIRPS and AgERA5,
+          1981-2019/2020.
+        data_type: float64
+        unit: "1"
+        note: Used only for Ethiopia, Guatemala, Mali, Nigeria, Philippines, Senegal and Zimbabwe.
+      - name: climvar_CV_trnd
+        description:
+          Sen's slope trend of the coefficient of variation of daily rainfall within rainy seasons. From CHIRPS and
+          AgERA5, 1981-2019/2020.
+        data_type: float64
+        unit: year-1
+        note: Used only for Philippines.
+      - name: climvar_medn_aet
+        description:
+          Median of the actual evapotranspiration, the quantity of water removed from a surface by evaporation and
+          transpiration. From TerraClimate, 1981-2019/2020.
+        data_type: float64
+        unit: mm
+        note: Used only for Burkina Faso, Ethiopia, Kenya and Niger.
+      - name: climvar_cvar_aet
+        description: Coefficient of variation of the actual evapotranspiration. From TerraClimate, 1981-2019/2020.
+        data_type: float64
+        unit: "1"
+        note: Used only for Zambia.
+      - name: climvar_trnd_aet
+        description: Sen's slope trend of the actual evapotranspiration. From TerraClimate, 1981-2019/2020.
+        data_type: float64
+        note: Not in the CSO metadata workbook; described by analogy with the other trend variables. Used only for Niger.
+      - name: climvar_medn_cwdf
+        description:
+          Median of the climate water deficit index, used to evaluate evapotranspiration rates. From TerraClimate,
+          1981-2019/2020.
+        data_type: float64
+        unit: mm
+        note: Not used for Guatemala, Niger and Philippines.
+      - name: climvar_cvar_cwdf
+        description: Coefficient of variation of the climate water deficit index. From TerraClimate, 1981-2019/2020.
+        data_type: float64
+        unit: "1"
+        note: Used only for Burkina Faso, Senegal and Zimbabwe.
+      - name: climvar_NDWS_median
+        description:
+          Median of the number of days with a ratio of actual to potential evapotranspiration below 0.5. Under these
+          conditions crops wilt because soil moisture stays low during the growing season; higher values mean more water
+          stress. From CHIRPS and AgERA5, 1981-2019/2020.
+        data_type: float64
+        unit: day
+      - name: climvar_NDWS_cv
+        description:
+          Coefficient of variation of the number of days with a ratio of actual to potential evapotranspiration below
+          0.5. From CHIRPS and AgERA5, 1981-2019/2020.
+        data_type: float64
+        unit: "1"
+        note: Used only for Ethiopia, Kenya, Mali, Niger, Philippines, Senegal, Sudan, Uganda and Zimbabwe.
+      - name: climvar_NDWS_trnd
+        description:
+          Sen's slope trend of the number of days with a ratio of actual to potential evapotranspiration below 0.5. From
+          CHIRPS and AgERA5, 1981-2019/2020.
+        data_type: float64
+        unit: day year-1
+        note: Used only for Guatemala.
+      - name: climvar_NWLD_median
+        description: Median of the number of days with waterlogging. From CHIRPS and AgERA5, 1981-2019/2020.
+        data_type: float64
+        unit: day
+        note: Used only for Burkina Faso, Guatemala, Kenya, Niger, Nigeria and Uganda.
+      - name: climvar_NWLD_cv
+        description: Coefficient of variation of the number of days with waterlogging. From CHIRPS and AgERA5, 1981-2019/2020.
+        data_type: float64
+        unit: "1"
+        note: Used only for Guatemala and Zambia.
+      - name: climvar_NTx35_median
+        description:
+          Median of the number of days with maximum temperature above the heat threshold. From CHIRPS and AgERA5,
+          1981-2019/2020.
+        data_type: float64
+        unit: day
+        note:
+          The column name points to a 35 degree threshold, while the CSO documentation describes it as days above 30
+          degrees. Used only for Mali and Sudan.
+      - name: climvar_NTx35_cv
+        description:
+          Coefficient of variation of the number of days with maximum temperature above the heat threshold. From CHIRPS
+          and AgERA5, 1981-2019/2020.
+        data_type: float64
+        unit: "1"
+        note:
+          The column name points to a 35 degree threshold, while the CSO documentation describes it as days above 30
+          degrees. Used only for Sudan.
+      - name: Inequality_medn_female_edu_thr.NA._perc.0.1.
+        description:
+          True where below the country's 10th percentile of median years of education of females. From IHME
+          local-burden-of-disease grids, 2000-2017.
+        data_type: boolean
+      - name: Inequality_medn_male_edu_thr.NA._perc.0.1.
+        description:
+          True where below the country's 10th percentile of median years of education of males. From IHME
+          local-burden-of-disease grids, 2000-2017.
+        data_type: boolean
+        note: Not used for Nigeria.
+      - name: Inequality_medn_difference_edu_thr.NA._perc.0.9.
+        description:
+          True where above the country's 90th percentile of median difference in years of education between males and
+          females (males minus females). From IHME local-burden-of-disease grids, 2000-2017.
+        data_type: boolean
+        note: Not used for Kenya.
+      - name: Inequality_avg_piped_water_thr.NA._perc.0.1.
+        description:
+          True where below the country's 10th percentile of average proportion of people with access to piped water.
+          From IHME local-burden-of-disease grids, 2000-2016.
+        data_type: boolean
+        note: Used only for Burkina Faso, Ethiopia, Guatemala, Mali, Philippines, Senegal, Sudan and Zimbabwe.
+      - name: Inequality_avg_sanitation_facilities_thr.NA._perc.0.1.
+        description:
+          True where below the country's 10th percentile of average proportion of people with access to sanitation
+          facilities. From IHME local-burden-of-disease grids, 2019.
+        data_type: boolean
+        note: Used only for Burkina Faso, Ethiopia, Guatemala, Sudan, Uganda and Zimbabwe.
+      - name: Inequality_access_thr...0._perc.0.9.
+        description:
+          True where above the country's 90th percentile of land-based travel time to the nearest hospital or clinic
+          (nominal year 2019), used as a proxy for inequality. From Malaria Atlas Project accessibility to healthcare,
+          2019.
+        data_type: boolean
+        note: Not used for Niger, Nigeria and Senegal.
+      - name: Inequality_avg_popd_thr.NA._perc.0.9.
+        description:
+          True where above the country's 90th percentile of population density (multi-annual average). From GPW v4.11
+          population density, 2000-2019.
+        data_type: boolean
+        note:
+          Not used for Burkina Faso and Nigeria. The CSO metadata workbook says median population density, while the
+          source file text says average.
+      - name: Inequality_trnd_popd_thr.NA._perc.0.9.
+        description:
+          True where above the country's 90th percentile of trend (Sen's slope) of population density. From GPW v4.11
+          population density, 2000-2019.
+        data_type: boolean
+        note: Not used for Niger and Uganda.
+      - name: Inequality_rwi_thr.NA._perc.0.1.
+        description:
+          True where below the country's 10th percentile of average Relative Wealth Index, which predicts the relative
+          standard of living within a country. From the Relative Wealth Index dataset on the Humanitarian Data Exchange,
+          2021.
+        data_type: boolean
+        note: Used only for Kenya, Nigeria, Uganda, Zambia and Zimbabwe.
+      - name: Inequality_AWE_thr.NA._perc.0.1.
+        description:
+          True where below the country's 10th percentile of average absolute wealth index. From the Relative Wealth
+          Index dataset on the Humanitarian Data Exchange, 2021.
+        data_type: boolean
+        note: Used only for Burkina Faso, Kenya, Nigeria, Zambia and Zimbabwe.
+      - name: Undernutrition_p90_stunting_thr.NA._perc.0.9.
+        description:
+          True where above the country's 90th percentile of prevalence of stunting in children under five (multi-annual
+          90th percentile). From IHME local-burden-of-disease grids, 2000-2018.
+        data_type: boolean
+        note: Used only for Burkina Faso, Guatemala, Kenya, Nigeria, Uganda and Zambia.
+      - name: Undernutrition_p90_wasting_thr.NA._perc.0.9.
+        description:
+          True where above the country's 90th percentile of prevalence of wasting in children under five (multi-annual
+          90th percentile). From IHME local-burden-of-disease grids, 2000-2019.
+        data_type: boolean
+        note: Used only for Ethiopia, Kenya, Niger, Philippines, Senegal and Sudan.
+      - name: Undernutrition_p90_underweight_thr.NA._perc.0.9.
+        description:
+          True where above the country's 90th percentile of prevalence of underweight in children under five. From IHME
+          local-burden-of-disease grids, 2000-2019.
+        data_type: boolean
+        note:
+          Used only for Ethiopia, Niger, Nigeria, Senegal and Uganda. The column name says 90th percentile, while the
+          source pipeline labelled the indicator a multi-annual median.
+      - name: Low.productivity_ub_npp_thr.NA._perc.0.1.
+        description:
+          True where below the country's 10th percentile of net primary production (carbon captured by plants after
+          respiration losses), multi-annual upper bound. From MODIS MOD17A3HGF v006 (since superseded by v061),
+          2001-2020.
+        data_type: boolean
+        note: Used only for Burkina Faso, Mali and Nigeria.
+      - name: Low.productivity_lvst_diver_thr...0._perc.0.1.
+        description:
+          True where below the country's 10th percentile of livestock Shannon diversity index, based on the distribution
+          and abundance of livestock species. From FAO Gridded Livestock of the World, 2007.
+        data_type: boolean
+        note: Used only for Guatemala, Mali, Niger, Nigeria and Senegal.
+      - name: Low.productivity_ag_area_thr...0._perc.0.1.
+        description:
+          True where below the country's 10th percentile of the share of the cell under croplands and pastures. From
+          EarthStat cropland and pasture area, 2000.
+        data_type: boolean
+        note: Used only for Niger, Philippines and Senegal. The CSO metadata workbook lists the period as 2010.
+      - name: Resources.scarcity_deforest_thr.NA._perc.0.9.
+        description:
+          True where above the country's 90th percentile of forest cover loss. From Hansen Global Forest Change v1.8,
+          2000-2020.
+        data_type: boolean
+        note:
+          Used only for Kenya, Niger and Nigeria. The thresholded values ran from 14 to 20, which matches Hansen
+          loss-year codes (2014-2020) averaged over the cell rather than a share of forest lost, so this flag may not
+          mean high forest loss.
+      - name: Migration_p90_migration_thr.NA._perc.0.9.
+        description:
+          True where above the country's 90th percentile of estimated net migration (in-migrants minus out-migrants),
+          multi-annual 90th percentile. From Global Estimated Net Migration Grids by Decade v1 (SEDAC), 1970-1999.
+        data_type: boolean
+        note:
+          Used only for Mali, Philippines, Sudan, Uganda and Zambia. The CSO documentation does not say which decade of
+          migration estimates was used.
+cdh:
+  domain:
+    - climate
+    - socioeconomic
+  usage:
+    not_recommended_for:
+      - use: treating cells absent from the file as free of climate security risk
+        reason: cells without a recorded conflict event were left out of the analysis, not assessed as safe.
+processing:
+  - id: source
+    description:
+      "Hotspot analysis by the Alliance's climate security team: conflict and climate variables aggregated to grid
+      cells and clustered, then socio-economic indicators flagged by percentile thresholds. Inputs as listed in the CSO
+      metadata workbook, which does not name the boundary dataset. Not every input was used for every country."
+    derived_from:
+      - title: ACLED conflict event data
+        url: https://acleddata.com/conflict-data/download-data-files
+        version:
+          events 1997-2022 (2016-2022 for the Philippines, 2018-2022 for Guatemala), accessed 2 April 2021 and
+          9 May 2023
+      - title: CHIRPS Daily v2.0
+        url: https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY
+      - title: TerraClimate
+        url: https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE
+      - title: AgERA5 agrometeorological indicators
+        url: https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators
+      - title: GPW v4.11 population density
+        url: https://developers.google.com/earth-engine/datasets/catalog/CIESIN_GPWv411_GPW_Population_Density
+      - title: IHME educational attainment grids
+        url: https://cloud.ihme.washington.edu/index.php/s/CTnfWYaZxc7ZENc?path=%2FData%20%5BGeoTIFF%5D
+      - title: IHME child growth failure grids
+        url: https://cloud.ihme.washington.edu/s/Q7eg2wgdmaSFbHt
+      - title: IHME water and sanitation grids
+        url: https://cloud.ihme.washington.edu/s/bkH2X2tFQMejMxy
+      - title: DMSP-OLS Nighttime Lights Time Series v4
+        url: https://developers.google.com/earth-engine/datasets/catalog/NOAA_DMSP-OLS_NIGHTTIME_LIGHTS
+      - title: Global Estimated Net Migration Grids by Decade v1
+        url: https://sedac.ciesin.columbia.edu/data/set/popdynamics-global-est-net-migration-grids-1970-2000
+      - title: Relative Wealth Index
+        url: https://data.humdata.org/dataset/relative-wealth-index
+      - title: WorldPop dependency ratios
+        url: https://hub.worldpop.org/project/categories?id=10
+      - title: Malaria Atlas Project accessibility to healthcare 2019
+        url: https://developers.google.com/earth-engine/datasets/catalog/Oxford_MAP_accessibility_to_healthcare_2019
+      - title: MODIS MOD17A3HGF v006 net primary production
+        url: https://developers.google.com/earth-engine/datasets/catalog/MODIS_006_MOD17A3HGF
+      - title: FEWS NET food security classification
+        url: https://fews.net/fews-data/333
+      - title: FAO Gridded Livestock of the World
+        url: https://www.fao.org/livestock-systems/global-distributions/en/
+      - title: Hansen Global Forest Change v1.8 (2000-2020)
+        url: https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2020_v1_8
+      - title: EarthStat cropland and pasture area in 2000
+        url: http://www.earthstat.org/cropland-pasture-area-2000/
+  - id: export
+    description:
+      Each country's layer exported from the Climate Security Observatory platform as served to that country's
+      page.
+    derived_from:
+      - title: CGIAR Climate Security Observatory
+        url: https://cso.cgiar.org/
+  - id: arco
+    date: "2026-12-09"
+    description:
+      "Cleaned, harmonised and written as GeoParquet 1.1 with a bbox column for spatial filtering, the same way
+      for every country. Removed: the ACLED event counts and livelihood zones, at the data owner's request; columns the
+      CSO metadata workbook marks 'NOT NEEDED'; duplicate and intermediate columns. Typos fixed ('acess' to 'access',
+      'drougth' to 'drought'); empty strings set to null. No remaining value was changed."
+  - id: cut-down
+    date: "2026-12-17"
+    description:
+      "Cut down so that no values from licensed inputs are redistributed: the threshold columns, which held
+      the indicator value where a cell was flagged, became yes/no flags, and the socio-economic value columns (education,
+      child growth, water and sanitation, wealth, population, migration, night lights, dependency ratio, food security
+      phase) were removed. Every file was given the same columns. No other value was changed."
+data:
+  - name: geoparquet-burkina-faso
+    description: Burkina Faso Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 76905
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - -5.5189
+        - 9.4011
+        - 2.2811
+        - 15.2011
+      geography:
+        - burkina-faso
+  - name: geoparquet-ethiopia
+    description: Ethiopia Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 97895
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 33.0015
+        - 3.3988
+        - 45.6015
+        - 14.7988
+      geography:
+        - ethiopia
+  - name: geoparquet-guatemala
+    description: Guatemala Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 59345
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - -92.2224
+        - 13.7383
+        - -88.4224
+        - 17.3383
+      geography:
+        - guatemala
+  - name: geoparquet-kenya
+    description: Kenya Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 93053
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 33.9096
+        - -4.7204
+        - 41.9096
+        - 5.0796
+      geography:
+        - kenya
+  - name: geoparquet-mali
+    description: Mali Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 88508
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - -12.2389
+        - 10.1595
+        - 3.9611
+        - 22.7595
+      geography:
+        - mali
+  - name: geoparquet-niger
+    description: Niger Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 66097
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 0.1663
+        - 11.897
+        - 14.1663
+        - 23.297
+      geography:
+        - niger
+  - name: geoparquet-nigeria
+    description: Nigeria Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 124467
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 2.6684
+        - 4.2704
+        - 14.6684
+        - 13.8704
+      geography:
+        - nigeria
+  - name: geoparquet-philippines
+    description: Philippines Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 96885
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 117.5283
+        - 4.5869
+        - 126.7283
+        - 18.5869
+      geography:
+        - philippines
+  - name: geoparquet-senegal
+    description: Senegal Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 54502
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - -17.5432
+        - 12.3079
+        - -11.7432
+        - 16.7079
+      geography:
+        - senegal
+  - name: geoparquet-sudan
+    description: Sudan Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 93662
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 21.8389
+        - 9.4791
+        - 38.4389
+        - 22.0791
+      geography:
+        - sudan
+  - name: geoparquet-uganda
+    description: Uganda Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 80693
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 29.5715
+        - -1.4821
+        - 34.9715
+        - 3.9179
+      geography:
+        - uganda
+  - name: geoparquet-zambia
+    description: Zambia Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 55345
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 21.9994
+        - -17.8795
+        - 33.5994
+        - -8.2795
+      geography:
+        - zambia
+  - name: geoparquet-zimbabwe
+    description: Zimbabwe Data
+    locations:
+      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+    media_type: application/vnd.apache.parquet
+    file_size: 59911
+    structures:
+      - hotspots
+    spatial:
+      bbox:
+        - 25.637
+        - -22.4203
+        - 33.037
+        - -15.6203
+      geography:
+        - zimbabwe
+additional_links:
+  - title: "Climate Security Observatory: Burkina Faso"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Burkina-Faso
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Ethiopia"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Ethiopia
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Guatemala"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Guatemala
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Kenya"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Kenya
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Mali"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Mali
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Niger"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Niger
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Nigeria"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Nigeria
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Philippines"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Philippines
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Senegal"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Senegal
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Sudan"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Sudan
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Uganda"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Uganda
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Zambia"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Zambia
+    description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Zimbabwe"
+    rel: about
+    url: https://cso.cgiar.org/#/Information/Zimbabwe
+    description: Country page that visualises this layer.
