@@ -1,0 +1,212 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+
+id: cross-border-displacement
+title: Cross-border displacement by origin and asylum country, 2012-2022 (UNHCR totals)
+version: "1.0"
+series:
+  name: Climate Security Observatory
+  url: https://cso.cgiar.org/
+description: >
+  Numbers of refugees, asylum seekers, internally displaced people and other populations of concern
+  to UNHCR for every pair of origin and asylum country, added up over 2012-2022, from the UNHCR
+  Refugee Data Finder. One row per country pair (7,518 rows). Prepared by CGIAR Climate Security
+  with the linked climate hazard indices (catalog record climate-hazard-indices-displacement) to
+  build a displacement-specific compound climate risk index, which supports agencies such as UNHCR
+  in targeting interventions for forcibly displaced and stateless people.
+resource_type: dataset
+# UNHCR's Terms of use for datasets license the Refugee Population Statistics Database under
+# CC BY 4.0, with the attribution below
+license: CC-BY-4.0
+attribution: UNHCR Refugee Population Statistics Database
+
+keywords:
+  [
+    displacement,
+    forced displacement,
+    cross-border displacement,
+    refugees,
+    asylum seekers,
+    internally displaced persons,
+    stateless persons,
+    UNHCR,
+    climate security,
+  ]
+
+note: >
+  The counts are the yearly end-of-year UNHCR figures added up over 2012-2022, so a person counted
+  in several years is counted several times: read them as person-years of displacement, not as
+  numbers of people. Rows where origin and asylum are the same country hold internally displaced
+  people, host communities and other in-country populations.
+
+contact:
+  - name: Onivola Minoarivelo
+    organization: Alliance of Bioversity International and CIAT
+    email: H.O.Minoarivelo@cgiar.org
+    orcid: https://orcid.org/0000-0002-0046-7597
+    roles: [producer, point-of-contact]
+  - name: Grazia Pacillo
+    organization: Alliance of Bioversity International and CIAT
+    email: g.pacillo@cgiar.org
+    roles: [maintainer]
+  - organization: United Nations High Commissioner for Refugees
+    url: https://www.unhcr.org/refugee-statistics/
+    roles: [licensor]
+  - name: Brayden Youngberg
+    organization: Alliance of Bioversity International and CIAT
+    email: b.youngberg@cgiar.org
+    roles: [processor]
+
+doi: 10.7910/DVN/XO8AOS
+citation:
+  title: Cross-border displacement
+  authors:
+    - organization: CGIAR, focus Climate Security
+  date: "2024"
+  publisher: Harvard Dataverse
+  url: https://doi.org/10.7910/DVN/XO8AOS
+related_publications:
+  - citation:
+      title: "No Escape: On the frontlines of climate change, conflict and forced displacement"
+      authors:
+        - organization: United Nations High Commissioner for Refugees
+      date: "2024"
+      url: https://www.unhcr.org/publications/no-escape-frontlines-climate-change-conflict-and-forced-displacement
+  - citation:
+      title: "No Escape II: The way forward"
+      authors:
+        - organization: United Nations High Commissioner for Refugees
+      date: "2025"
+      url: https://www.unhcr.org/media/no-escape-ii-way-forward
+
+created: "2026-11-10"
+updated: "2026-12-17"
+
+spatial:
+  bbox: [-180, -90, 180, 90] # countries worldwide; the table has no geometry
+  geography: [world]
+
+temporal:
+  start_date: "2012"
+  end_date: "2022"
+
+structures:
+  - name: table
+    dimensions:
+      - name: origin
+        type: location
+        description: >
+          Country or territory of origin, by UNHCR name, not code. Also takes the values 'Unknown',
+          'Stateless' and 'Tibetan'.
+        data_type: string
+      - name: asylum
+        type: location
+        description: >
+          Country or territory of asylum, by UNHCR name. With origin, identifies one row: one
+          country pair.
+        data_type: string
+    variables:
+      - name: refugees
+        description: Refugees under UNHCR's mandate, added up over 2012-2022.
+        data_type: int32
+        unit: "{person-year}"
+      - name: asylum_seekers
+        description: Asylum seekers whose claims were pending, added up over 2012-2022.
+        data_type: int32
+        unit: "{person-year}"
+      - name: idps_of_concern_to_unhcr
+        description: >
+          Internally displaced people of concern to UNHCR, added up over 2012-2022. Non-zero almost
+          only where origin and asylum are the same country.
+        data_type: int32
+        unit: "{person-year}"
+      - name: other_people_in_need_of_international_protection
+        description: Other people in need of international protection, added up over 2012-2022.
+        data_type: int32
+        unit: "{person-year}"
+      - name: stateless_persons
+        description: Stateless persons, added up over 2012-2022.
+        data_type: int32
+        unit: "{person-year}"
+      - name: host_community
+        description: >
+          Host community members assisted by UNHCR, added up over 2012-2022. Non-zero almost only
+          where origin and asylum are the same country.
+        data_type: int32
+        unit: "{person-year}"
+      - name: others_of_concern
+        description: Others of concern to UNHCR, added up over 2012-2022.
+        data_type: int32
+        unit: "{person-year}"
+
+processing:
+  - id: source
+    description: >
+      Yearly population figures from the UNHCR Refugee Data Finder, aggregated by CGIAR Climate
+      Security over 2012-2022 per origin and asylum country, published on Dataverse as one Excel
+      sheet (version 1.0, file Total_from 2012_to_2022_UNHCR.xlsx). The sums were checked against
+      the UNHCR population API on 2026-12-16: nine country pairs matched exactly in every column.
+    derived_from:
+      - title: Cross-border displacement (Harvard Dataverse, version 1.0)
+        url: https://doi.org/10.7910/DVN/XO8AOS
+        version: "1.0"
+      - title: UNHCR Refugee Data Finder
+        url: https://www.unhcr.org/refugee-statistics/
+  - id: convert
+    description: >
+      Column names lowercased with spaces and dashes replaced by underscores (for example
+      'IDPs of concern to UNHCR' to idps_of_concern_to_unhcr) and stray spaces trimmed from
+      country names. No rows dropped and no counts
+      changed. Written as Parquet and CSV, sorted by origin and asylum.
+    code:
+      url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/7f0c83e66d7727441ce2ba89197fa719c093abe3/recipes/climate_displacement.py
+      version: 7f0c83e66d7727441ce2ba89197fa719c093abe3
+
+data:
+  - name: table
+    description: One row per origin and asylum country pair.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cross-border-displacement/cross-border-displacement-2012-2022.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cross-border-displacement/cross-border-displacement-2012-2022.parquet
+        title: S3
+    media_type: application/vnd.apache.parquet
+    file_size: 45 KB
+    processing_steps: [source, convert]
+
+additional_assets:
+  - name: table-csv
+    description: The same table as CSV.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cross-border-displacement/cross-border-displacement-2012-2022.csv
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cross-border-displacement/cross-border-displacement-2012-2022.csv
+        title: S3
+    media_type: text/csv
+    roles: [data]
+    file_size: 291 KB
+
+additional_links:
+  - title: UNHCR Terms of use for datasets
+    rel: license
+    url: https://www.unhcr.org/what-we-do/data-and-publications/data-and-statistics/terms-use-datasets
+    description: >
+      Terms of the source data: CC BY 4.0, attribution to the UNHCR Refugee Population Statistics
+      Database, and a link to these terms whenever the data is shared.
+  - title: Global climate hazard indices for displacement risk (catalog record)
+    rel: related
+    id: climate-hazard-indices-displacement
+    description: The hazard indices this table is combined with to build the displacement climate risk index.
+
+cdh:
+  domain: [socioeconomic]
+  usage:
+    intended_uses:
+      - combining displacement with climate hazard exposure to identify where displaced people face compound climate risk
+      - comparing where displaced populations come from and where they are hosted, by country
+    not_recommended_for:
+      - use: Reading the totals as numbers of people displaced.
+        reason: Yearly figures are added up over 11 years, so people displaced for several years are counted several times.
+        use_instead: Yearly figures from the UNHCR Refugee Data Finder.
