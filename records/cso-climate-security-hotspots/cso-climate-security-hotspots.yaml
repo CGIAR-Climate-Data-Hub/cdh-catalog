@@ -1,6 +1,4 @@
 # yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.json
-# DRAFT for review by the Alliance's climate security team: the cut-down version, with yes/no
-# vulnerability flags instead of indicator values. The 13 file URLs are TODO until the files are hosted.
 cdh_schema_version: v0.5.0
 extensions:
   - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
@@ -462,7 +460,10 @@ data:
   - name: geoparquet-burkina-faso
     description: Burkina Faso Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-burkina-faso.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-burkina-faso.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 76905
     structures:
@@ -478,7 +479,10 @@ data:
   - name: geoparquet-ethiopia
     description: Ethiopia Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-ethiopia.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-ethiopia.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 97895
     structures:
@@ -494,7 +498,10 @@ data:
   - name: geoparquet-guatemala
     description: Guatemala Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-guatemala.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-guatemala.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 59345
     structures:
@@ -510,7 +517,10 @@ data:
   - name: geoparquet-kenya
     description: Kenya Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-kenya.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-kenya.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 93053
     structures:
@@ -526,7 +536,10 @@ data:
   - name: geoparquet-mali
     description: Mali Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-mali.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-mali.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 88508
     structures:
@@ -542,7 +555,10 @@ data:
   - name: geoparquet-niger
     description: Niger Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-niger.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-niger.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 66097
     structures:
@@ -558,7 +574,10 @@ data:
   - name: geoparquet-nigeria
     description: Nigeria Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-nigeria.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-nigeria.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 124467
     structures:
@@ -574,7 +593,10 @@ data:
   - name: geoparquet-philippines
     description: Philippines Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-philippines.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-philippines.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 96885
     structures:
@@ -590,7 +612,10 @@ data:
   - name: geoparquet-senegal
     description: Senegal Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-senegal.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-senegal.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 54502
     structures:
@@ -606,7 +631,10 @@ data:
   - name: geoparquet-sudan
     description: Sudan Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-sudan.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-sudan.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 93662
     structures:
@@ -622,7 +650,10 @@ data:
   - name: geoparquet-uganda
     description: Uganda Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-uganda.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-uganda.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 80693
     structures:
@@ -638,7 +669,10 @@ data:
   - name: geoparquet-zambia
     description: Zambia Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-zambia.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-zambia.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 55345
     structures:
@@ -654,7 +688,10 @@ data:
   - name: geoparquet-zimbabwe
     description: Zimbabwe Data
     locations:
-      - url: "TODO: absolute public URL of this GeoParquet file, hosted by the Climate Data Hub."
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-zimbabwe.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-hotspots/cso-climate-security-hotspots-zimbabwe.parquet
+        title: S3
     media_type: application/vnd.apache.parquet
     file_size: 59911
     structures:
