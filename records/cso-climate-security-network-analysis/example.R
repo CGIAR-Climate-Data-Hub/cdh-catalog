@@ -2,9 +2,9 @@
 library(arrow)
 library(igraph)
 
-base <- "https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-network-analysis"
-nodes <- read_parquet(file.path(base, "cso-network-analysis-nodes.parquet"))
-edges <- read_parquet(file.path(base, "cso-network-analysis-edges.parquet"))
+base <- "https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-network-analysis/"
+nodes <- read_parquet(paste0(base, "cso-network-analysis-nodes.parquet"))
+edges <- read_parquet(paste0(base, "cso-network-analysis-edges.parquet"))
 
 # One country at a time: each network was estimated separately. Strong links are short.
 kenya <- graph_from_data_frame(

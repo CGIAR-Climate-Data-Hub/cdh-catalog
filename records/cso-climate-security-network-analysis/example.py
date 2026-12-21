@@ -6,9 +6,9 @@ pip install pandas pyarrow networkx
 import networkx as nx
 import pandas as pd
 
-BASE = "https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-network-analysis"
-nodes = pd.read_parquet(f"{BASE}/cso-network-analysis-nodes.parquet")
-edges = pd.read_parquet(f"{BASE}/cso-network-analysis-edges.parquet")
+BASE = "https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-network-analysis/"
+nodes = pd.read_parquet(f"{BASE}cso-network-analysis-nodes.parquet")
+edges = pd.read_parquet(f"{BASE}cso-network-analysis-edges.parquet")
 
 # One country at a time: each network was estimated separately. Strong links are short.
 kenya = edges[edges.iso3 == "KEN"].copy()
