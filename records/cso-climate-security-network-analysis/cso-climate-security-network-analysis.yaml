@@ -298,6 +298,20 @@ additional_assets:
     roles:
       - data
     file_size: 96659
+  - name: example-python
+    roles:
+      - example
+    media_type: text/x-python
+    description: Loads both tables and finds Kenya's most central variables and strongest climate-to-conflict path with networkx.
+    locations:
+      - url: ./example.py
+  - name: example-r
+    roles:
+      - example
+    media_type: text/x-r
+    description: The same in R with arrow and igraph.
+    locations:
+      - url: ./example.R
 additional_links:
   - title: Climate Security Observatory
     rel: about
