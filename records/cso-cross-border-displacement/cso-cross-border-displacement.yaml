@@ -3,7 +3,7 @@ cdh_schema_version: v0.5.0
 extensions:
   - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
 
-id: cross-border-displacement
+id: cso-cross-border-displacement
 title: Cross-border displacement by origin and asylum country, 2012-2022 (UNHCR totals)
 version: "1.0"
 series:
@@ -13,7 +13,7 @@ description: >
   Numbers of refugees, asylum seekers, internally displaced people and other populations of concern
   to UNHCR for every pair of origin and asylum country, added up over 2012-2022, from the UNHCR
   Refugee Data Finder. One row per country pair (7,518 rows). Prepared by CGIAR Climate Security
-  with the linked climate hazard indices (catalog record climate-hazard-indices-displacement) to
+  with the linked climate hazard indices (catalog record cso-climate-hazard-indices-displacement) to
   build a displacement-specific compound climate risk index, which supports agencies such as UNHCR
   in targeting interventions for forcibly displaced and stateless people.
 resource_type: dataset
@@ -82,7 +82,7 @@ related_publications:
       url: https://www.unhcr.org/media/no-escape-ii-way-forward
 
 created: "2026-11-10"
-updated: "2026-12-17"
+updated: "2026-12-21"
 
 spatial:
   bbox: [-180, -90, 180, 90] # countries worldwide; the table has no geometry
@@ -197,7 +197,7 @@ additional_links:
       Database, and a link to these terms whenever the data is shared.
   - title: Global climate hazard indices for displacement risk (catalog record)
     rel: related
-    id: climate-hazard-indices-displacement
+    id: cso-climate-hazard-indices-displacement
     description: The hazard indices this table is combined with to build the displacement climate risk index.
 
 cdh:

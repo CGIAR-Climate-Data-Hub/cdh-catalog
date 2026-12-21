@@ -3,7 +3,7 @@ cdh_schema_version: v0.5.0
 extensions:
   - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
 
-id: climate-hazard-indices-displacement
+id: cso-climate-hazard-indices-displacement
 title: Global climate hazard indices for displacement risk (heat, drought, flood and compound)
 version: "1.0" # as labelled on Dataverse
 series:
@@ -13,7 +13,7 @@ description: >
   Heat, drought and flood hazard indices and a compound index of their co-occurrence, normalised to
   0-1 on a global grid of about 0.7 degrees, for a 1981-2010 baseline and a near-term future period
   (2020-2040). Built by CGIAR Climate Security to be combined with UNHCR displacement figures
-  (catalog record cross-border-displacement) into a displacement-specific compound climate risk
+  (catalog record cso-cross-border-displacement) into a displacement-specific compound climate risk
   index that supports agencies such as UNHCR in targeting interventions for forcibly displaced and
   stateless people. A coarse screening layer for that purpose, not a general-purpose hazard product.
 resource_type: dataset
@@ -73,7 +73,7 @@ related_publications:
       url: https://www.unhcr.org/media/no-escape-ii-way-forward
 
 created: "2026-11-10"
-updated: "2026-12-17"
+updated: "2026-12-21"
 
 spatial:
   bbox: [-179.6484375, -59.6418810, 179.6484375, 83.4986335]
@@ -165,7 +165,7 @@ data:
 additional_links:
   - title: Cross-border displacement by origin and asylum country (catalog record)
     rel: related
-    id: cross-border-displacement
+    id: cso-cross-border-displacement
     description: The displacement table these indices are combined with to build the displacement climate risk index.
 
 cdh:
