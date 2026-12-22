@@ -35,6 +35,8 @@ keywords:
 note: >
   The indices are relative scores, not physical quantities. The 2020-2040 period is an SSP5-8.5
   projection, as confirmed by the producers; the source does not say which climate models were used.
+  Each index is computed for every year, then averaged over each period. Baseline and future indices
+  were rescaled to 0-1 together (min-max), so values are comparable between periods.
 contact:
   - name: Onivola Minoarivelo
     organization: Alliance of Bioversity International and CIAT
@@ -114,24 +116,40 @@ structures:
             label: Near-term future, 2020-2040
     variables:
       - name: heat_index
-        description: Heat hazard index, normalised to 0-1; higher is more hazardous.
+        description: >
+          Heat hazard index, normalised to 0-1; higher is more hazardous. From the number of days per
+          year on which the Heat Index (apparent temperature, combining air temperature and relative
+          humidity; NOAA/US National Weather Service) reaches or exceeds 41 °C, the threshold for
+          dangerous to potentially lethal heat stress. Ensemble mean across models.
         data_type: float32
         unit: "1"
         nodata: -3.4e+38
       - name: drought_index
-        description: Drought hazard index, normalised to 0-1; higher is more hazardous.
+        description: >
+          Drought hazard index, normalised to 0-1; higher is more hazardous. From the 12-month
+          Standardized Precipitation Evapotranspiration Index (SPEI-12) ending in December, based on
+          the climatic water balance (precipitation minus potential evapotranspiration estimated with
+          the FAO Penman-Monteith equation) fitted to a log-logistic distribution. Models are combined
+          with a performance-weighted mean, with Gaussian weights based on the root-mean-square
+          difference between each model and observed SPEI-12 (SPEIbase v2.9) over the baseline period.
         data_type: float32
         unit: "1"
         nodata: -3.4e+38
       - name: flood_index
-        description: Flood hazard index, normalised to 0-1; higher is more hazardous.
+        description: >
+          Pluvial flood hazard index, normalised to 0-1; higher is more hazardous. From the Simple
+          Daily Intensity Index (SDII), the mean daily rainfall on wet days (>=1 mm) over the year.
+          Ensemble mean across models.
         data_type: float32
         unit: "1"
         nodata: -3.4e+38
       - name: compound_index
         description: >
           Compound hazard index, 0-1: the co-occurring effect of heat, drought and flood; higher is
-          more hazardous. Called 'composite' in the source files.
+          more hazardous. Called 'composite' in the source files. Measures the combined intensity of
+          three climate hazards that are particularly relevant to forcibly displaced people and their
+          host communities, reflecting both the severity of each hazard and the additional pressure
+          when two or more occur in the same place in the same year.
         data_type: float32
         unit: "1"
         nodata: -3.4e+38
