@@ -1,0 +1,325 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+id: cso-climate-security-network-analysis
+version: "1"
+title: "Climate Security Observatory: Climate-Conflict-Socio-economic Network Analysis"
+description:
+  Regularised partial correlation networks linking climate, conflict and socio-economic risk variables, one
+  network per country, for countries in Eastern, Western and Southern Africa, Central America and South-eastern
+  Asia, estimated for the CGIAR Climate Security Observatory. Each edge is the partial correlation between two
+  variables after controlling for all others. The networks can be used to see which climate, conflict and
+  vulnerability factors stay directly linked within a country once the others are accounted for, and which variables
+  are the most connected.
+license: CC-BY-4.0
+attribution:
+  "Contains statistics derived from ACLED (Armed Conflict Location & Event Data), www.acleddata.com. Only partial
+  correlation coefficients between variables are included; no event counts or event records. ACLED accessed 2 April
+  2021 and 9 May 2023. Also derived from IHME data (Source: Institute for Health Metrics and Evaluation) and Meta's
+  Relative Wealth Index."
+resource_type: dataset
+note:
+  "Edges with a partial correlation of zero were removed by the graphical lasso and are not listed. Burkina Faso
+  and Niger, which are in the hotspot grid record of this series, are not included. Ethiopia has no CVAR_PREC or
+  CVAR_TMAX, and Sudan no AWE or RWI. Two codes disagree with their descriptions in the nodes table and it is not
+  confirmed which is right: NTX35_AVG is described as days above 30 degrees (multi-annual median), and
+  P90_UNDERWEIGHT as a multi-annual median."
+created: "2026-12-11"
+updated: "2026-12-22"
+keywords:
+  - climate security
+  - network analysis
+  - partial correlation
+  - graphical lasso
+  - climate-conflict nexus
+  - Climate Security Observatory
+  - CSO
+series:
+  name: Climate Security Observatory
+  url: https://cso.cgiar.org/
+contact:
+  - name: Grazia Pacillo
+    organization: Alliance of Bioversity International and CIAT
+    email: g.pacillo@cgiar.org
+    roles:
+      - maintainer
+  - organization: Alliance of Bioversity International and CIAT
+    url: https://alliancebioversityciat.org
+    roles:
+      - licensor
+      - producer
+      - point-of-contact
+  - organization: SCiO P.C.
+    roles:
+      - processor
+citation:
+  title: "Climate Security Observatory: Climate-Conflict-Socio-economic Network Analysis"
+  authors:
+    - organization: Alliance of Bioversity International and CIAT
+  date: "2026"
+  publisher: CGIAR Climate Security Observatory
+  url: https://cso.cgiar.org/
+related_publications:
+  - citation:
+      title: "Network Analysis: Climate Security Observatory"
+      authors:
+        - family: Craparo
+          given: Alessandro
+        - family: Basel
+          given: Ashleigh
+        - family: Minoarivelo
+          given: Henintsoa
+      date: "2023"
+      publisher: CGIAR Climate Security Observatory Methods Papers Series
+      url: https://hdl.handle.net/10568/131306
+spatial:
+  bbox:
+    - [21.8389, -4.7204, 45.6015, 22.0791]
+    - [-17.5432, 4.2704, 14.6684, 22.7595]
+    - [21.9994, -22.4203, 33.5994, -8.2795]
+    - [-92.2224, 13.7383, -88.4224, 17.3383]
+    - [117.5283, 4.5869, 126.7283, 18.5869]
+
+  geography:
+    - ethiopia
+    - guatemala
+    - kenya
+    - mali
+    - nigeria
+    - philippines
+    - senegal
+    - sudan
+    - uganda
+    - zambia
+    - zimbabwe
+temporal:
+  start_date: "1970"
+  end_date: "2022"
+structures:
+  - name: nodes
+    dimensions:
+      - name: iso3
+        type: location
+        description: ISO 3166-1 alpha-3 code of the country the network was estimated for. One network per country.
+        reference_system: https://www.iso.org/iso-3166-country-codes.html
+        data_type: string
+      - name: variable_code
+        type: variable
+        description:
+          Code of the variable represented by the node, explained in the description column. Codes follow the hotspot
+          grid record of this series, with the country code removed from the wealth indices (AWE, RWI) and ACESS
+          spelled ACCESS.
+        data_type: string
+    variables:
+      - name: variable_original
+        description: Variable code as used in the original analysis files.
+        data_type: string
+      - name: country
+        description: Country name.
+        data_type: string
+      - name: description
+        description: Description of the variable, including how it was summarised over time.
+        data_type: string
+      - name: category
+        description: "Theme of the variable. One of: Climate, Conflict, Inequality, Low productivity, Migration, Resources scarcity, Undernutrition."
+        data_type: string
+      - name: n_edges
+        description: Number of non-zero edges linked to the node.
+        data_type: int32
+        unit: "1"
+      - name: weighted_degree
+        description:
+          Sum of the absolute partial correlations of all edges linked to the node; the node size used in the CSO
+          network figures.
+        data_type: float64
+        unit: "1"
+  - name: edges
+    dimensions:
+      - name: iso3
+        type: location
+        description: ISO 3166-1 alpha-3 code of the country the network was estimated for. One network per country.
+        reference_system: https://www.iso.org/iso-3166-country-codes.html
+        data_type: string
+      - name: variable_1
+        type: variable
+        description:
+          First variable of the pair, a variable_code of the nodes table. The networks are undirected, so each pair
+          appears once and the order of variable_1 and variable_2 has no meaning.
+        data_type: string
+      - name: variable_2
+        type: variable
+        description: Second variable of the pair, a variable_code of the nodes table.
+        data_type: string
+    variables:
+      - name: country
+        description: Country name.
+        data_type: string
+      - name: partial_correlation
+        description:
+          Regularised partial correlation between the two variables, controlling for all other variables in the
+          country network. Ranges from -1 to 1.
+        data_type: float64
+        unit: "1"
+    foreign_keys:
+      - fields:
+          - iso3
+          - variable_1
+        reference:
+          resource: cso-climate-security-network-analysis
+          asset: nodes
+          fields:
+            - iso3
+            - variable_code
+      - fields:
+          - iso3
+          - variable_2
+        reference:
+          resource: cso-climate-security-network-analysis
+          asset: nodes
+          fields:
+            - iso3
+            - variable_code
+cdh:
+  domain:
+    - climate
+    - socioeconomic
+  usage:
+    not_recommended_for:
+      - use: reading an edge as a causal effect
+        reason: partial correlations measure conditional association only.
+      - use: comparing edge weights directly between countries
+        reason: each country network was estimated separately, on its own set of variables.
+processing:
+  - id: source
+    description:
+      Variables aggregated to grid cells per country. Correlations were computed as Spearman rank correlations
+      (polychoric, polyserial or biserial where variables were not continuous), after controlling for
+      multicollinearity, and turned into a sparse partial correlation network with the graphical lasso, choosing the
+      network by EBIC. Built in R with the qgraph package.
+    derived_from:
+      - title: ACLED conflict event data
+        url: https://acleddata.com/conflict-data/download-data-files
+        version: 1997-2022 (Philippines 2016-2022, Guatemala 2018-2022), accessed 2 April 2021 and 9 May 2023
+      - title: CHIRPS Daily
+        url: https://developers.google.com/earth-engine/datasets/catalog/UCSB-CHG_CHIRPS_DAILY
+        version: v2.0
+      - title: TerraClimate
+        url: https://developers.google.com/earth-engine/datasets/catalog/IDAHO_EPSCOR_TERRACLIMATE
+      - title: AgERA5 agrometeorological indicators
+        url: https://cds.climate.copernicus.eu/datasets/sis-agrometeorological-indicators
+      - title: GPW population density
+        url: https://developers.google.com/earth-engine/datasets/catalog/CIESIN_GPWv411_GPW_Population_Density
+        version: v4.11
+      - title: IHME educational attainment grids
+        url: https://cloud.ihme.washington.edu/index.php/s/CTnfWYaZxc7ZENc?path=%2FData%20%5BGeoTIFF%5D
+      - title: IHME child growth failure grids
+        url: https://cloud.ihme.washington.edu/s/Q7eg2wgdmaSFbHt
+      - title: IHME water and sanitation grids
+        url: https://cloud.ihme.washington.edu/s/bkH2X2tFQMejMxy
+      - title: Global Estimated Net Migration Grids by Decade
+        url: https://doi.org/10.7927/H4319SVC
+        version: v1
+      - title: Relative Wealth Index
+        url: https://data.humdata.org/dataset/relative-wealth-index
+      - title: Malaria Atlas Project accessibility to healthcare 2019
+        url: https://developers.google.com/earth-engine/datasets/catalog/Oxford_MAP_accessibility_to_healthcare_2019
+      - title: MODIS MOD17A3HGF net primary production
+        url: https://developers.google.com/earth-engine/datasets/catalog/MODIS_006_MOD17A3HGF
+        version: v006
+      - title: FAO Gridded Livestock of the World
+        url: https://www.fao.org/livestock-systems/global-distributions/en/
+      - title: Hansen Global Forest Change 2000-2020
+        url: https://developers.google.com/earth-engine/datasets/catalog/UMD_hansen_global_forest_change_2020_v1_8
+        version: v1.8
+      - title: EarthStat cropland and pasture area in 2000
+        url: http://www.earthstat.org/cropland-pasture-area-2000/
+  - id: export
+    date: "2026-12-11"
+    description:
+      "Partial correlation matrices and variable lists as delivered by the climate security team (one file per
+      country) converted to one node table and one edge table: the upper triangle of each matrix kept where the
+      coefficient is non-zero; node degree and weighted degree computed from the edges; variable names harmonised as
+      described in the note. No coefficient was changed."
+  - id: arco
+    date: "2026-12-18"
+    description: Both tables written as Parquet with fixed column types. CSVs unchanged.
+data:
+  - name: nodes
+    description: One row per variable and country (392 rows).
+    structures:
+      - nodes
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-network-analysis/cso-network-analysis-nodes.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-network-analysis/cso-network-analysis-nodes.parquet
+        title: S3
+    media_type: application/vnd.apache.parquet
+    file_size: 11083
+    checksum: sha256:71eabba51faedd483c6efd4c5dbcec864003248dc293b66ba0f585e4b9213a69
+    processing_steps:
+      - source
+      - export
+      - arco
+  - name: edges
+    description: One row per non-zero edge and country.
+    structures:
+      - edges
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-network-analysis/cso-network-analysis-edges.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-network-analysis/cso-network-analysis-edges.parquet
+        title: S3
+    media_type: application/vnd.apache.parquet
+    file_size: 21989
+    checksum: sha256:2ae6ba62fd3d4e3a4443873896ec0560e7d66948958f9fe7bb1c645b30a35ba0
+    processing_steps:
+      - source
+      - export
+      - arco
+additional_assets:
+  - name: nodes-csv
+    description: Nodes table as CSV.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-network-analysis/cso-network-analysis-nodes.csv
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-network-analysis/cso-network-analysis-nodes.csv
+        title: S3
+    media_type: text/csv
+    roles:
+      - data
+    file_size: 42472
+  - name: edges-csv
+    description: Edges table as CSV.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/cso-climate-security-network-analysis/cso-network-analysis-edges.csv
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/cso-climate-security-network-analysis/cso-network-analysis-edges.csv
+        title: S3
+    media_type: text/csv
+    roles:
+      - data
+    file_size: 96659
+  - name: example-python
+    roles:
+      - example
+    media_type: text/x-python
+    description: Loads both tables and finds Kenya's most central variables and strongest climate-to-conflict path with networkx.
+    locations:
+      - url: ./example.py
+  - name: example-r
+    roles:
+      - example
+    media_type: text/x-r
+    description: The same in R with arrow and igraph.
+    locations:
+      - url: ./example.R
+additional_links:
+  - title: Climate Security Observatory
+    rel: about
+    url: https://cso.cgiar.org/
+    description: Platform that visualises these networks per country.
+  - title: "Climate Security Observatory: Climate-Conflict Hotspot Grids for 13 Countries (catalog record)"
+    rel: related
+    id: cso-climate-security-hotspots
+    description: Hotspot grids from the same analysis.
