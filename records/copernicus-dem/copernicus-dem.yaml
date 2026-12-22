@@ -162,7 +162,7 @@ data:
     processing_steps: [source, cloud-optimize]
     file_index:
       - format: gti
-        title: VSICURl/HTTPS based Gdal Tile index
+        title: GDAL tile index (GTI)
         media_type: application/geopackage+sqlite3
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/copernicus-dem-2021/glo-30.gti.gpkg
@@ -170,7 +170,7 @@ data:
           - url: s3://digital-atlas/cdh/data/copernicus-dem-2021/glo-30.gti.gpkg
             title: S3
       - format: stac-geoparquet
-        title: STAC GeoParquet of the Earth Search items. hrefs are HTTPS
+        title: STAC GeoParquet tile list
         media_type: application/vnd.apache.parquet
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/copernicus-dem-2021/glo-30.parquet
@@ -191,7 +191,7 @@ data:
     processing_steps: [source, cloud-optimize]
     file_index:
       - format: gti
-        title: VSICURl/HTTPS based Gdal Tile index
+        title: GDAL tile index (GTI)
         media_type: application/geopackage+sqlite3
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/copernicus-dem-2021/glo-90.gti.gpkg
@@ -199,7 +199,7 @@ data:
           - url: s3://digital-atlas/cdh/data/copernicus-dem-2021/glo-90.gti.gpkg
             title: S3
       - format: stac-geoparquet
-        title: STAC GeoParquet of the Earth Search items. hrefs are HTTPS
+        title: STAC GeoParquet tile list
         media_type: application/vnd.apache.parquet
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/copernicus-dem-2021/glo-90.parquet

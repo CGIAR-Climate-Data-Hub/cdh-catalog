@@ -222,14 +222,14 @@ data:
     processing_steps: [source, cloud-optimize]
     file_index:
       - format: vrt
-        title: Seven bands, rp10 to rp500; tile paths are HTTPS (/vsicurl)
+        title: Seven-band VRT mosaic
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/jrc-glofas-v2.1.2/depth.vrt
             title: HTTPS
           - url: s3://digital-atlas/cdh/data/jrc-glofas-v2.1.2/depth.vrt
             title: S3
       - format: vrt
-        title: One single-band VRT per return period, the band sources of depth.vrt
+        title: Single-band VRT mosaic
         href_template: "depth-rp{return_period}.vrt"
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/jrc-glofas-v2.1.2/
@@ -237,7 +237,7 @@ data:
           - url: s3://digital-atlas/cdh/data/jrc-glofas-v2.1.2/
             title: S3
       - format: stac-geoparquet
-        title: One STAC GeoParquet per return period, listing that period's tiles
+        title: STAC GeoParquet tile list
         href_template: "depth-rp{return_period}.parquet"
         media_type: application/vnd.apache.parquet
         locations:
@@ -274,14 +274,14 @@ data:
     processing_steps: [source, cloud-optimize]
     file_index:
       - format: vrt
-        title: Seven bands, rp10 to rp500; tile paths are HTTPS (/vsicurl)
+        title: Seven-band VRT mosaic
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/jrc-glofas-v2.1.2/hazard.vrt
             title: HTTPS
           - url: s3://digital-atlas/cdh/data/jrc-glofas-v2.1.2/hazard.vrt
             title: S3
       - format: vrt
-        title: One single-band VRT per return period, the band sources of hazard.vrt
+        title: Single-band VRT mosaic
         href_template: "hazard-rp{return_period}.vrt"
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/jrc-glofas-v2.1.2/
@@ -289,7 +289,7 @@ data:
           - url: s3://digital-atlas/cdh/data/jrc-glofas-v2.1.2/
             title: S3
       - format: stac-geoparquet
-        title: One STAC GeoParquet per return period, listing that period's tiles
+        title: STAC GeoParquet tile list
         href_template: "hazard-rp{return_period}.parquet"
         media_type: application/vnd.apache.parquet
         locations:
@@ -307,12 +307,14 @@ data:
     processing_steps: [source, cloud-optimize]
     file_index:
       - format: vrt
+        title: VRT mosaic
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/jrc-glofas-v2.1.2/permanent-water.vrt
             title: HTTPS
           - url: s3://digital-atlas/cdh/data/jrc-glofas-v2.1.2/permanent-water.vrt
             title: S3
       - format: stac-geoparquet
+        title: STAC GeoParquet tile list
         media_type: application/vnd.apache.parquet
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/jrc-glofas-v2.1.2/permanent-water.parquet
@@ -329,12 +331,14 @@ data:
     processing_steps: [source, cloud-optimize]
     file_index:
       - format: vrt
+        title: VRT mosaic
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/jrc-glofas-v2.1.2/spurious-depths.vrt
             title: HTTPS
           - url: s3://digital-atlas/cdh/data/jrc-glofas-v2.1.2/spurious-depths.vrt
             title: S3
       - format: stac-geoparquet
+        title: STAC GeoParquet tile list
         media_type: application/vnd.apache.parquet
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/jrc-glofas-v2.1.2/spurious-depths.parquet
