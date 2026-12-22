@@ -13,10 +13,11 @@ series:
 description: >
   Heat, drought and flood hazard indices and a compound index of their co-occurrence, normalised to
   0-1 on a global grid of about 0.7 degrees, for a 1981-2010 baseline and a near-term future period
-  (2020-2040). Built by CGIAR Climate Security to be combined with UNHCR displacement figures
-  (catalog record cso-cross-border-displacement) into a displacement-specific compound climate risk
-  index that supports agencies such as UNHCR in targeting interventions for forcibly displaced and
-  stateless people. A coarse screening layer for that purpose, not a general-purpose hazard product.
+  (2020-2040) under SSP5-8.5. Built by CGIAR Climate Security to be combined with UNHCR
+  displacement figures (catalog record cso-cross-border-displacement) into a displacement-specific
+  compound climate risk index that supports agencies such as UNHCR in targeting interventions for
+  forcibly displaced and stateless people. A coarse screening layer for that purpose, not a
+  general-purpose hazard product.
 resource_type: dataset
 license: CC0-1.0
 
@@ -32,8 +33,8 @@ keywords:
   ]
 
 note: >
-  The indices are relative scores, not physical quantities. The 2020-2040 period is an SSP
-  projection, but the source does not say which scenario or climate models were used.
+  The indices are relative scores, not physical quantities. The 2020-2040 period is an SSP5-8.5
+  projection, as confirmed by the producers; the source does not say which climate models were used.
 contact:
   - name: Onivola Minoarivelo
     organization: Alliance of Bioversity International and CIAT
@@ -140,7 +141,7 @@ processing:
     description: >
       Hazard indices computed by CGIAR Climate Security and published on Dataverse as 8 GeoTIFFs,
       one per hazard and period (heat, drought and flood as *_nrm.tif, the compound index as
-      composite_*_index.tif; hist for 1981-2010, ssp for 2020-2040).
+      composite_*_index.tif; hist for 1981-2010, ssp for 2020-2040 under SSP5-8.5).
     derived_from:
       - title: "Global climate hazard indices: heat, drought, flood and compound (Harvard Dataverse, version 1.0)"
         url: https://doi.org/10.7910/DVN/9EZFYV
@@ -173,6 +174,7 @@ additional_links:
 
 climate:
   mip_era: CMIP6
+  scenarios: [historical, ssp585]
 
 cdh:
   domain: [climate]
