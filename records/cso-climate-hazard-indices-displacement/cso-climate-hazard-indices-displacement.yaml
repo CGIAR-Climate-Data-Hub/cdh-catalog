@@ -1,0 +1,190 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/climate/schema.json
+
+id: cso-climate-hazard-indices-displacement
+title: Global climate hazard indices for displacement risk (heat, drought, flood and compound)
+version: "1.0" # as labelled on Dataverse
+series:
+  name: Climate Security Observatory
+  url: https://cso.cgiar.org/
+description: >
+  Heat, drought and flood hazard indices and a compound index of their co-occurrence, normalised to
+  0-1 on a global grid of about 0.7 degrees, for a 1981-2010 baseline and a near-term future period
+  (2020-2040) under SSP5-8.5. Built by CGIAR Climate Security to be combined with UNHCR
+  displacement figures (catalog record cso-cross-border-displacement) into a displacement-specific
+  compound climate risk index that supports agencies such as UNHCR in targeting interventions for
+  forcibly displaced and stateless people. A coarse screening layer for that purpose, not a
+  general-purpose hazard product.
+resource_type: dataset
+license: CC0-1.0
+
+keywords:
+  [
+    compound climate hazard,
+    climate hazard index,
+    heat,
+    drought,
+    flood,
+    displacement,
+    climate security,
+  ]
+
+note: >
+  The indices are relative scores, not physical quantities. The 2020-2040 period is an SSP5-8.5
+  projection, as confirmed by the producers; the source does not say which climate models were used.
+contact:
+  - name: Onivola Minoarivelo
+    organization: Alliance of Bioversity International and CIAT
+    email: H.O.Minoarivelo@cgiar.org
+    orcid: https://orcid.org/0000-0002-0046-7597
+    roles: [producer, point-of-contact]
+  - name: Grazia Pacillo
+    organization: Alliance of Bioversity International and CIAT
+    email: g.pacillo@cgiar.org
+    roles: [maintainer]
+  - organization: Alliance of Bioversity International and CIAT
+    url: https://alliancebioversityciat.org/
+    roles: [licensor]
+  - name: Brayden Youngberg
+    organization: Alliance of Bioversity International and CIAT
+    email: b.youngberg@cgiar.org
+    roles: [processor]
+
+doi: 10.7910/DVN/9EZFYV
+citation:
+  title: "Global climate hazard indices: heat, drought, flood and compound"
+  authors:
+    - organization: CGIAR, focus Climate Security
+  date: "2024"
+  publisher: Harvard Dataverse
+  url: https://doi.org/10.7910/DVN/9EZFYV
+related_publications:
+  - citation:
+      title: "No Escape: On the frontlines of climate change, conflict and forced displacement"
+      authors:
+        - organization: United Nations High Commissioner for Refugees
+      date: "2024"
+      url: https://www.unhcr.org/publications/no-escape-frontlines-climate-change-conflict-and-forced-displacement
+  - citation:
+      title: "No Escape II: The way forward"
+      authors:
+        - organization: United Nations High Commissioner for Refugees
+      date: "2025"
+      url: https://www.unhcr.org/media/no-escape-ii-way-forward
+
+created: "2026-11-10"
+updated: "2026-12-22"
+
+spatial:
+  bbox: [-179.6484375, -59.6418810, 179.6484375, 83.4986335]
+  crs: EPSG:4326
+  geography: [world]
+
+temporal:
+  start_date: "1981"
+  end_date: "2040"
+
+structures:
+  - name: cogs
+    dimensions:
+      - name: x
+        type: x
+        description: Longitude, 511 columns.
+        step: 0.703125
+        unit: degree
+      - name: y
+        type: y
+        description: Latitude, 204 rows, from 83.50 N to 59.64 S.
+        step: 0.7016691887731562
+        unit: degree
+      # A domain axis, not temporal: the windows differ in length (30 and 21 years), and v0.5.0
+      # temporal values can only name one date, which STAC would read as that year alone.
+      # TODO(2027): make this temporal once values can be intervals ("1981/2010"); see
+      # climate-data-hub/proposals/temporal-intervals.md.
+      - name: period
+        type: period
+        description: Period the index describes; one file per hazard and period.
+        categories:
+          - value: "1981_2010"
+            label: Baseline, 1981-2010
+          - value: "2020_2040"
+            label: Near-term future, 2020-2040
+    variables:
+      - name: heat_index
+        description: Heat hazard index, normalised to 0-1; higher is more hazardous.
+        data_type: float32
+        unit: "1"
+        nodata: -3.4e+38
+      - name: drought_index
+        description: Drought hazard index, normalised to 0-1; higher is more hazardous.
+        data_type: float32
+        unit: "1"
+        nodata: -3.4e+38
+      - name: flood_index
+        description: Flood hazard index, normalised to 0-1; higher is more hazardous.
+        data_type: float32
+        unit: "1"
+        nodata: -3.4e+38
+      - name: compound_index
+        description: >
+          Compound hazard index, 0-1: the co-occurring effect of heat, drought and flood; higher is
+          more hazardous. Called 'composite' in the source files.
+        data_type: float32
+        unit: "1"
+        nodata: -3.4e+38
+
+processing:
+  - id: source
+    description: >
+      Hazard indices computed by CGIAR Climate Security and published on Dataverse as 8 GeoTIFFs,
+      one per hazard and period (heat, drought and flood as *_nrm.tif, the compound index as
+      composite_*_index.tif; hist for 1981-2010, ssp for 2020-2040 under SSP5-8.5).
+    derived_from:
+      - title: "Global climate hazard indices: heat, drought, flood and compound (Harvard Dataverse, version 1.0)"
+        url: https://doi.org/10.7910/DVN/9EZFYV
+        version: "1.0"
+  - id: convert
+    description: >
+      Each GeoTIFF rewritten as a Cloud Optimized GeoTIFF with a band
+      name, unit and long name, renamed by hazard and period. Grid, values and nodata unchanged.
+    code:
+      url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/7f0c83e66d7727441ce2ba89197fa719c093abe3/recipes/climate_displacement.py
+      version: 7f0c83e66d7727441ce2ba89197fa719c093abe3
+
+data:
+  - name: cogs
+    description: One single-band COG per hazard and period.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/climate-hazard-indices-displacement/cog/
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/climate-hazard-indices-displacement/cog/
+        title: S3
+    href_template: "climate-hazard-indices-displacement-{variable}-{period}.tif" # e.g. ...-heat_index-1981_2010.tif
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    processing_steps: [source, convert]
+
+additional_links:
+  - title: Cross-border displacement by origin and asylum country (catalog record)
+    rel: related
+    id: cso-cross-border-displacement
+    description: The displacement table these indices are combined with to build the displacement climate risk index.
+
+climate:
+  mip_era: CMIP6
+  scenarios: [historical, ssp585]
+
+cdh:
+  domain: [climate]
+  usage:
+    intended_uses:
+      - combining with displacement figures to find where displaced people face compound climate hazards
+      - global screening of where heat, drought and flood hazards co-occur, now and in the near term
+    not_recommended_for:
+      - use: Local or national hazard assessment.
+        reason: At about 0.7 degrees (roughly 78 km at the equator) one cell spans many landscapes.
+        use_instead: The Hub's hazard datasets at finer resolution, such as 3- and 12-month SPEI in Africa (catalog record africa-spei-drought) or JRC GloFAS flood hazard maps (catalog record jrc-glofas).
+      - use: Reading an index as a physical quantity, such as days of heat or flood depth.
+        reason: Each index is a normalised relative score.
