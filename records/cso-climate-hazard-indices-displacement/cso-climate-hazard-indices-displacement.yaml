@@ -2,6 +2,7 @@
 cdh_schema_version: v0.5.0
 extensions:
   - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/climate/schema.json
 
 id: cso-climate-hazard-indices-displacement
 title: Global climate hazard indices for displacement risk (heat, drought, flood and compound)
@@ -31,7 +32,8 @@ keywords:
   ]
 
 note: >
-  The indices are relative scores, not physical quantities.
+  The indices are relative scores, not physical quantities. The 2020-2040 period is an SSP
+  projection, but the source does not say which scenario or climate models were used.
 contact:
   - name: Onivola Minoarivelo
     organization: Alliance of Bioversity International and CIAT
@@ -73,7 +75,7 @@ related_publications:
       url: https://www.unhcr.org/media/no-escape-ii-way-forward
 
 created: "2026-11-10"
-updated: "2026-12-21"
+updated: "2026-12-22"
 
 spatial:
   bbox: [-179.6484375, -59.6418810, 179.6484375, 83.4986335]
@@ -138,7 +140,8 @@ processing:
     description: >
       Hazard indices computed by CGIAR Climate Security and published on Dataverse as 8 GeoTIFFs,
       one per hazard and period (heat, drought and flood as *_nrm.tif, the compound index as
-      composite_*_index.tif; hist for 1981-2010, future for 2020-2040).    derived_from:
+      composite_*_index.tif; hist for 1981-2010, ssp for 2020-2040).
+    derived_from:
       - title: "Global climate hazard indices: heat, drought, flood and compound (Harvard Dataverse, version 1.0)"
         url: https://doi.org/10.7910/DVN/9EZFYV
         version: "1.0"
@@ -167,6 +170,9 @@ additional_links:
     rel: related
     id: cso-cross-border-displacement
     description: The displacement table these indices are combined with to build the displacement climate risk index.
+
+climate:
+  mip_era: CMIP6
 
 cdh:
   domain: [climate]
