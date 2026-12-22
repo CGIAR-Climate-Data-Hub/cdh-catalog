@@ -26,7 +26,7 @@ note:
   yes/no flags; the indicator values are not included. Clusters and thresholds are set per country, so compare cells
   within a country, not across countries. The time span covers all inputs, from 1970 (migration) to 2022 (ACLED)."
 created: "2026-10-10"
-updated: "2026-12-17"
+updated: "2026-12-22"
 keywords:
   - climate security
   - conflict hotspots
@@ -757,3 +757,7 @@ additional_links:
     rel: about
     url: https://cso.cgiar.org/#/Information/Zimbabwe
     description: Country page that visualises this layer.
+  - title: "Climate Security Observatory: Climate-Conflict-Socio-economic Network Analysis (catalog record)"
+    rel: related
+    id: cso-climate-security-network-analysis
+    description: Networks linking the climate, conflict and vulnerability variables, for 11 of these countries.
