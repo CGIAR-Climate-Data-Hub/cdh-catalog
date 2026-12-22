@@ -191,7 +191,7 @@ structures:
           The main map: warmth band × 100 + dryness class × 10 + rainy seasons, for example 421 = hot,
           semi-arid, one rainy season. 32 possible zones, 31 present. Names in legend-cc4a-zones.csv.
         data_type: int16
-        nodata: "0"
+        nodata: 0
         categories:
           - value: 111
             label: Cool, arid, one rainy season
@@ -263,13 +263,13 @@ structures:
           × 1000 + (aridity class - 1) × 100 + seasonality class, for example 6501. 300 possible codes,
           115 present. Class limits in legend-gyga-zones.csv.
         data_type: int16
-        nodata: "0"
+        nodata: 0
       - name: warmth-bands
         description: >-
           1 cool (mean temperature 15 °C or less), 2 moderately cool (15 to 20 °C), 3 warm (20 to
           25 °C), 4 hot (above 25 °C); mean temperature is degree days above 0 °C divided by 365.25.
         data_type: int16
-        nodata: "0"
+        nodata: 0
         categories:
           - value: 1
             label: Cool
@@ -289,7 +289,7 @@ structures:
           semi-arid, arid; 5 subtropical; 6 to 9 cool humid, sub-humid, semi-arid, arid. Rules in
           legend-fao-aez8.csv.
         data_type: int16
-        nodata: "0"
+        nodata: 0
         categories:
           - value: 1
             label: Warm humid
@@ -321,7 +321,7 @@ structures:
       - name: rainy-seasons
         description: 1 one rainy season a year (or too dry to tell), 2 two.
         data_type: int16
-        nodata: "0"
+        nodata: 0
         categories:
           - value: 1
             label: One rainy season (or dry)
