@@ -192,6 +192,71 @@ structures:
           semi-arid, one rainy season. 32 possible zones, 31 present. Names in legend-cc4a-zones.csv.
         data_type: int16
         nodata: "0"
+        categories:
+          - value: 111
+            label: Cool, arid, one rainy season
+          - value: 112
+            label: Cool, arid, two rainy seasons
+          - value: 121
+            label: Cool, semi-arid, one rainy season
+          - value: 122
+            label: Cool, semi-arid, two rainy seasons
+          - value: 131
+            label: Cool, dry sub-humid, one rainy season
+          - value: 132
+            label: Cool, dry sub-humid, two rainy seasons
+          - value: 141
+            label: Cool, humid, one rainy season
+          - value: 142
+            label: Cool, humid, two rainy seasons
+          - value: 211
+            label: Moderately cool, arid, one rainy season
+          - value: 212
+            label: Moderately cool, arid, two rainy seasons
+          - value: 221
+            label: Moderately cool, semi-arid, one rainy season
+          - value: 222
+            label: Moderately cool, semi-arid, two rainy seasons
+          - value: 231
+            label: Moderately cool, dry sub-humid, one rainy season
+          - value: 232
+            label: Moderately cool, dry sub-humid, two rainy seasons
+          - value: 241
+            label: Moderately cool, humid, one rainy season
+          - value: 242
+            label: Moderately cool, humid, two rainy seasons
+          - value: 311
+            label: Warm, arid, one rainy season
+          - value: 312
+            label: Warm, arid, two rainy seasons
+          - value: 321
+            label: Warm, semi-arid, one rainy season
+          - value: 322
+            label: Warm, semi-arid, two rainy seasons
+          - value: 331
+            label: Warm, dry sub-humid, one rainy season
+          - value: 332
+            label: Warm, dry sub-humid, two rainy seasons
+          - value: 341
+            label: Warm, humid, one rainy season
+          - value: 342
+            label: Warm, humid, two rainy seasons
+          - value: 411
+            label: Hot, arid, one rainy season
+          - value: 412
+            label: Hot, arid, two rainy seasons
+          - value: 421
+            label: Hot, semi-arid, one rainy season
+          - value: 422
+            label: Hot, semi-arid, two rainy seasons
+          - value: 431
+            label: Hot, dry sub-humid, one rainy season
+          - value: 432
+            label: Hot, dry sub-humid, two rainy seasons
+          - value: 441
+            label: Hot, humid, one rainy season
+          - value: 442
+            label: Hot, humid, two rainy seasons
       - name: gyga-zones
         description: >-
           Global Yield Gap Atlas climate zone, rebuilt with the atlas's class limits: degree-day class
@@ -205,6 +270,19 @@ structures:
           25 °C), 4 hot (above 25 °C); mean temperature is degree days above 0 °C divided by 365.25.
         data_type: int16
         nodata: "0"
+        categories:
+          - value: 1
+            label: Cool
+            description: Mean temperature 15 °C or less; up to 5,479 degree days above 0 °C a year.
+          - value: 2
+            label: Moderately cool
+            description: Mean temperature 15 to 20 °C; above 5,479 to 7,305 degree days above 0 °C a year.
+          - value: 3
+            label: Warm
+            description: Mean temperature 20 to 25 °C; above 7,305 to 9,131 degree days above 0 °C a year.
+          - value: 4
+            label: Hot
+            description: Mean temperature above 25 °C; above 9,131 degree days above 0 °C a year.
       - name: fao-aez8
         description: >-
           FAO agro-ecological zone in HarvestChoice's eight-class form: 1 to 4 warm humid, sub-humid,
@@ -212,10 +290,43 @@ structures:
           legend-fao-aez8.csv.
         data_type: int16
         nodata: "0"
+        categories:
+          - value: 1
+            label: Warm humid
+            description: Growing period more than 270 days; growing-period mean above 20 °C.
+          - value: 2
+            label: Warm sub-humid
+            description: Growing period 180 to 270 days; growing-period mean above 20 °C.
+          - value: 3
+            label: Warm semi-arid
+            description: Growing period 75 to 180 days; growing-period mean above 20 °C.
+          - value: 4
+            label: Warm arid
+            description: Growing period less than 75 days; growing-period mean above 20 °C.
+          - value: 5
+            label: Subtropical
+            description: A month below 18 °C at sea level.
+          - value: 6
+            label: Cool humid
+            description: Growing period more than 270 days; growing-period mean 20 °C or less.
+          - value: 7
+            label: Cool sub-humid
+            description: Growing period 180 to 270 days; growing-period mean 20 °C or less.
+          - value: 8
+            label: Cool semi-arid
+            description: Growing period 75 to 180 days; growing-period mean 20 °C or less.
+          - value: 9
+            label: Cool arid
+            description: Growing period less than 75 days; growing-period mean 20 °C or less.
       - name: rainy-seasons
         description: 1 one rainy season a year (or too dry to tell), 2 two.
         data_type: int16
         nodata: "0"
+        categories:
+          - value: 1
+            label: One rainy season (or dry)
+          - value: 2
+            label: Two rainy seasons
       - name: degree-days
         description: Growing degree days above 0 °C a year, mean of 1991 to 2020.
         unit: °C d
