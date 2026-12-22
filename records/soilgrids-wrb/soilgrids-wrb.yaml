@@ -281,10 +281,12 @@ data:
         title: HTTPS (WebDAV)
     media_type: image/tiff; application=geotiff
     processing_steps: [source, aggregate, regenerate]
-    description: 4096x4096 GeoTIFF tiles, one folder per reference soil group at {rsg}/.
+    description: >-
+      4096x4096 GeoTIFF tiles, one folder per reference soil group at {rsg}/. Each group's VRT sits
+      beside its tile folder, with a .vrt.ovr overview file.
     file_index:
       - format: vrt
-        title: One VRT per reference soil group beside its tile folder, with a .vrt.ovr overview file
+        title: VRT mosaic
         href_template: "{rsg}.vrt"
         locations:
           - url: https://files.isric.org/soilgrids/latest/data/wrb/
@@ -296,10 +298,12 @@ data:
         title: HTTPS (WebDAV)
     media_type: image/tiff; application=geotiff
     processing_steps: [source, aggregate, regenerate]
-    description: 4096x4096 GeoTIFF tiles of the most probable group.
+    description: >-
+      4096x4096 GeoTIFF tiles of the most probable group. The VRT has a .vrt.ovr overview file
+      beside it.
     file_index:
       - format: vrt
-        title: VRT mosaicking the MostProbable tiles, with a .vrt.ovr overview file
+        title: VRT mosaic
         locations:
           - url: https://files.isric.org/soilgrids/latest/data/wrb/MostProbable.vrt
             title: HTTPS (WebDAV)

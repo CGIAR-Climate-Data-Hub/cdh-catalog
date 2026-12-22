@@ -190,7 +190,7 @@ data:
     processing_steps: [source]
     file_index:
       - format: vrt
-        title: Global mosaic; tile paths are HTTPS
+        title: VRT mosaic
         media_type: application/xml
         locations:
           - url: https://digital-atlas.s3.amazonaws.com/cdh/data/esa-worldcover-2021-v200/map.vrt
