@@ -373,12 +373,13 @@ processing:
     derived_from:
       - title: CHIRPS v3 daily, Zarr store at revision 17f9c1fb627877c1863c1c677fb93103fc435b5b
         url: https://huggingface.co/datasets/aaguilar90/chirps-v3-daily-rnl/tree/17f9c1fb627877c1863c1c677fb93103fc435b5b
-      - title: CHIRPS v3 data repository
-        url: https://doi.org/10.15780/G2JQ0P
+      - title: CHIRPS v3 daily precipitation (Hub record)
+        id: chirps-v3-daily
+        version: v3.0
       - title: CHIRTS-ERA5 daily, Zarr store at revision 828b1959e623366c776069b881234316698b3471
         url: https://huggingface.co/datasets/aaguilar90/chirts-era5-daily/tree/828b1959e623366c776069b881234316698b3471
-      - title: CHIRTS-ERA5 data repository
-        url: https://doi.org/10.15780/G2F08J
+      - title: CHIRTS-ERA5 daily temperature (Hub record)
+        id: chirts-era5-daily
     code:
       url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/src/cc4a_hazards/acquire.py
   - id: temperature-correction
@@ -441,6 +442,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/cc4a-zones.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 192438
     processing_steps:
       [
         source,
@@ -460,6 +462,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/gyga-zones.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 390740
     processing_steps:
       [
         source,
@@ -479,6 +482,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/warmth-bands.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 70405
     processing_steps:
       [
         source,
@@ -498,6 +502,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/fao-aez8.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 77584
     processing_steps:
       [
         source,
@@ -517,6 +522,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/rainy-seasons.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 38492
     processing_steps:
       [
         source,
@@ -536,6 +542,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/degree-days.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 2766437
     processing_steps:
       [
         source,
@@ -555,6 +562,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/rainfall.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 3032410
     processing_steps:
       [
         source,
@@ -574,6 +582,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/reference-et.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 2779643
     processing_steps:
       [
         source,
@@ -593,6 +602,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/aridity-index.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 3115159
     processing_steps:
       [
         source,
@@ -612,6 +622,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/temperature-seasonality.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 2870476
     processing_steps:
       [
         source,
@@ -631,6 +642,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/growing-period.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 2553262
     processing_steps:
       [
         source,
@@ -650,6 +662,7 @@ data:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/elevation.tif
         title: S3
     media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 3203885
     processing_steps:
       [
         source,
@@ -671,6 +684,7 @@ additional_assets:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/files.csv
         title: S3
     media_type: text/csv
+    file_size: 1749
     roles: [metadata, validation]
   - name: legend-cc4a-zones
     description: "Legend of cc4a-zones.tif: what each class code means."
@@ -680,6 +694,7 @@ additional_assets:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-cc4a-zones.csv
         title: S3
     media_type: text/csv
+    file_size: 3912
     roles: [metadata, describedby]
   - name: legend-fao-aez8
     description: "Legend of fao-aez8.tif: what each class code means."
@@ -689,6 +704,7 @@ additional_assets:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-fao-aez8.csv
         title: S3
     media_type: text/csv
+    file_size: 580
     roles: [metadata, describedby]
   - name: legend-gyga-zones
     description: "Legend of gyga-zones.tif: what each class code means."
@@ -698,6 +714,7 @@ additional_assets:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-gyga-zones.csv
         title: S3
     media_type: text/csv
+    file_size: 20885
     roles: [metadata, describedby]
   - name: legend-rainy-seasons
     description: "Legend of rainy-seasons.tif: what each class code means."
@@ -707,6 +724,7 @@ additional_assets:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-rainy-seasons.csv
         title: S3
     media_type: text/csv
+    file_size: 61
     roles: [metadata, describedby]
   - name: legend-warmth-bands
     description: "Legend of warmth-bands.tif: what each class code means."
@@ -716,6 +734,7 @@ additional_assets:
       - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-warmth-bands.csv
         title: S3
     media_type: text/csv
+    file_size: 205
     roles: [metadata, describedby]
 
 additional_links:
