@@ -156,7 +156,7 @@ structures:
       - name: rsg
         type: soil_group
         description: WRB reference soil group, the {rsg} token of the file names (WRB 2006 names, so Albeluvisols rather than Retisols).
-        reference_system: https://www.fao.org/soils-portal/data-hub/soil-classification/world-reference-base/en/
+        reference_system: https://wrb.isric.org/
         data_type: string
         values:
           - Acrisols
