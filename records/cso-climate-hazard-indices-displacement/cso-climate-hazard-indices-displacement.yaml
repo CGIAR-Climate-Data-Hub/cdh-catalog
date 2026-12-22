@@ -169,8 +169,8 @@ processing:
       Each GeoTIFF rewritten as a Cloud Optimized GeoTIFF with a band
       name, unit and long name, renamed by hazard and period. Grid, values and nodata unchanged.
     code:
-      url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/7f0c83e66d7727441ce2ba89197fa719c093abe3/recipes/climate_displacement.py
-      version: 7f0c83e66d7727441ce2ba89197fa719c093abe3
+      url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/e83311db36ee799cd48fce59b7ccfb6f809a33ec/recipes/climate_displacement.py
+      version: e83311db36ee799cd48fce59b7ccfb6f809a33ec
 
 data:
   - name: cogs
