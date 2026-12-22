@@ -4,7 +4,7 @@ extensions:
   - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
 id: cso-climate-security-hotspots
 version: "1"
-title: "Climate Security Observatory: Climate-Conflict Hotspot Grids for 13 Countries"
+title: Climate-Conflict Hotspot Grids for 13 Countries
 description:
   One grid per country, for 13 countries in Eastern, Western and Southern Africa, Central America and South-eastern
   Asia, of the cells where conflict events have been recorded. Each cell has
@@ -54,7 +54,7 @@ contact:
     roles:
       - processor
 citation:
-  title: "Climate Security Observatory: Climate-Conflict Hotspot Grids for 13 Countries"
+  title: Climate-Conflict Hotspot Grids for 13 Countries
   authors:
     - organization: Alliance of Bioversity International and CIAT
   date: "2026"
@@ -764,7 +764,7 @@ additional_links:
     rel: about
     url: https://cso.cgiar.org/#/Information/Zimbabwe
     description: Country page that visualises this layer.
-  - title: "Climate Security Observatory: Climate-Conflict-Socio-economic Network Analysis (catalog record)"
+  - title: Climate-Conflict-Socio-economic Network Analysis (catalog record)
     rel: related
     id: cso-climate-security-network-analysis
     description: Networks linking the climate, conflict and vulnerability variables, for 11 of these countries.

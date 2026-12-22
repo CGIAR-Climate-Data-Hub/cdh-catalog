@@ -4,7 +4,7 @@ extensions:
   - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
 id: cso-climate-security-network-analysis
 version: "1"
-title: "Climate Security Observatory: Climate-Conflict-Socio-economic Network Analysis"
+title: Climate-Conflict-Socio-economic Network Analysis
 description:
   Regularised partial correlation networks linking climate, conflict and socio-economic risk variables, one
   network per country, for countries in Eastern, Western and Southern Africa, Central America and South-eastern
@@ -54,7 +54,7 @@ contact:
     roles:
       - processor
 citation:
-  title: "Climate Security Observatory: Climate-Conflict-Socio-economic Network Analysis"
+  title: Climate-Conflict-Socio-economic Network Analysis
   authors:
     - organization: Alliance of Bioversity International and CIAT
   date: "2026"
@@ -319,7 +319,7 @@ additional_links:
     rel: about
     url: https://cso.cgiar.org/
     description: Platform that visualises these networks per country.
-  - title: "Climate Security Observatory: Climate-Conflict Hotspot Grids for 13 Countries (catalog record)"
+  - title: Climate-Conflict Hotspot Grids for 13 Countries (catalog record)
     rel: related
     id: cso-climate-security-hotspots
     description: Hotspot grids from the same analysis.
