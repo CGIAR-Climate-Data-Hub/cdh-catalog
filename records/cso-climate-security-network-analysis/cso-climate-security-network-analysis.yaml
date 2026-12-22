@@ -22,9 +22,11 @@ resource_type: dataset
 note:
   "Edges with a partial correlation of zero were removed by the graphical lasso and are not listed. Burkina Faso
   and Niger, which are in the hotspot grid record of this series, are not included. Ethiopia has no CVAR_PREC or
-  CVAR_TMAX, and Sudan no AWE or RWI."
+  CVAR_TMAX, and Sudan no AWE or RWI. Two codes disagree with their descriptions in the nodes table and it is not
+  confirmed which is right: NTX35_AVG is described as days above 30 degrees (multi-annual median), and
+  P90_UNDERWEIGHT as a multi-annual median."
 created: "2026-12-11"
-updated: "2026-12-18"
+updated: "2026-12-22"
 keywords:
   - climate security
   - network analysis
