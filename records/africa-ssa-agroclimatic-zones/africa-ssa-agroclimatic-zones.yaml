@@ -423,8 +423,8 @@ processing:
       Countries of Africa south of the Sahara (FAO GAUL 2024, Algeria, Egypt, Libya, Morocco, Tunisia
       and Western Sahara left out) rasterised on the 0.05° grid; cells outside them get no zone.
     derived_from:
-      - title: FAO GAUL 2024 country boundaries (Hub record)
-        id: africa-admin-boundaries-gaul2024
+      - title: FAO GAUL 2024 administrative boundaries, level 2
+        url: https://data.apps.fao.org/catalog/iso/60b23906-f21a-49ef-8424-f3645e70264e
     code:
       url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/scripts/zone_countries.py
   - id: release-files
