@@ -169,7 +169,7 @@ processing:
     date: "2026-10-15"
     code:
       url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/main/recipes/gaul.py
-      version: e72fe2e
+      version: 837b6ab
 
 data:
   - name: adm0
