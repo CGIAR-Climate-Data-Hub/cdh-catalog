@@ -1,0 +1,181 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+
+id: ghlc-30m
+title: Global Harmonized Land Cover at 30 m (GHLC-30m)
+version: v1.2.0
+description: >
+  Annual global land cover and land use maps that merge existing global products with fixed,
+  documented rules rather than a trained classifier. ESA WorldCover and GLAD Global Land Cover and
+  Land Use Change form the backbone; thematic layers add crop types, grassland management, forest
+  types and mangroves. A land cover layer with more thematic detail than single-sensor maps, for
+  masks, strata and ecosystem extent.
+resource_type: dataset
+license: CC-BY-4.0
+
+keywords:
+  - GHLC
+  - CAPEO
+  - LandMetric
+  - LULC
+  - land use
+  - crop type
+  - ensemble
+
+note: >
+  Described in a preprint that is not yet peer reviewed. Classes come from rules over other
+  products, so errors in those products carry through.
+
+contact:
+  - organization: OpenGeoHub Foundation
+    url: https://opengeohub.org
+    roles: [licensor, producer]
+  - name: Leandro Parente
+    organization: OpenGeoHub Foundation
+    email: leandro.parente@opengeohub.org
+    roles: [point-of-contact]
+  - name: Francis Muthoni
+    organization: International Institute of Tropical Agriculture (IITA)
+    roles: [maintainer]
+
+doi: 10.5194/egusphere-2026-5540
+
+created: "2026-10-28"
+updated: "2026-12-23"
+
+spatial:
+  bbox: [-180, -60, 180, 84]
+  crs: EPSG:4326
+  geography: [world]
+
+temporal:
+  start_date: "2020"
+  end_date: "2024"
+
+structures:
+  - name: map
+    dimensions:
+      - name: cell
+        type: xy
+        description: 0.00025 degrees (~28 m at the equator).
+        step: 0.00025
+        unit: degree
+      - name: year
+        type: temporal
+        description: Map year.
+        extent: ["2020", "2024"]
+        step: P1Y
+    variables:
+      - name: land_cover_class
+        description: >
+          Level 2 land cover class of the pixel. The first number in each label is its Level 1
+          group, from 1 (built-up) to 10 (aquaculture).
+        data_type: uint8
+        nodata: 255
+        categories:
+          - { value: 1, label: 1.1 Built-up }
+          - { value: 2, label: 2.1 Annual crops - soybean }
+          - { value: 3, label: 2.2 Annual crops - maize }
+          - { value: 4, label: 2.3 Annual crops - rice }
+          - { value: 5, label: 2.4 Annual crops - other }
+          - { value: 6, label: 2.5 Perennial crops - coffee }
+          - { value: 7, label: 2.6 Perennial crops - cocoa }
+          - { value: 8, label: 2.7 Perennial crops - rubber }
+          - { value: 9, label: 2.8 Perennial crops - palm }
+          - { value: 10, label: 3.1 Cultivated grassland }
+          - { value: 11, label: 3.2 Natural grassland }
+          - { value: 12, label: "4.1 Tree cover, broadleaved, evergreen, open" }
+          - { value: 13, label: "4.2 Tree cover, broadleaved, evergreen, closed" }
+          - { value: 14, label: "4.3 Tree cover, broadleaved, deciduous, closed to open (>15%)" }
+          - { value: 15, label: "4.4 Tree cover, broadleaved, deciduous, closed (>40%)" }
+          - { value: 16, label: "4.5 Tree cover, needleleaved, evergreen, closed to open (>15%)" }
+          - { value: 17, label: "4.6 Tree cover, needleleaved, evergreen, closed (>40%)" }
+          - { value: 18, label: "4.7 Tree cover, needleleaved, deciduous, closed to open (>15%)" }
+          - { value: 19, label: "4.8 Tree cover, needleleaved, deciduous closed (>40%)" }
+          - { value: 20, label: "4.9 Tree cover, mixed leaf type, open (broadleaved and needleleaved)" }
+          - { value: 21, label: "4.10 Tree cover, mixed leaf type, closed (broadleaved and needleleaved)" }
+          - { value: 22, label: 4.11 Flooded tree cover open }
+          - { value: 23, label: 4.12 Flooded tree cover closed }
+          - { value: 24, label: 4.13 Other flooded tree cover }
+          - { value: 25, label: 4.14 Other tree cover }
+          - { value: 26, label: 5.1 Shrubland and heathland }
+          - { value: 27, label: 6.1 True desert }
+          - { value: 28, label: 6.2 Semi-arid }
+          - { value: 29, label: 6.3 Semi-arid shrubland }
+          - { value: 30, label: 6.5 Rocks and mountain peaks }
+          - { value: 31, label: 6.4 Snow and ice }
+          - { value: 32, label: 7.1 Wetland - sparse vegetation }
+          - { value: 33, label: 7.2 Wetland - grassland }
+          - { value: 34, label: 7.3 Wetland - shrubland }
+          - { value: 35, label: 8.1 Water - permanent }
+          - { value: 36, label: 8.2 Water - seasonal }
+          - { value: 37, label: 9.1 Mangrove }
+          - { value: 38, label: 9.2 Coastal wetlands }
+          - { value: 39, label: 9.3 Beaches and dunes }
+          - { value: 40, label: 10.1 Aquaculture }
+
+cdh:
+  domain: [land]
+  usage:
+    intended_uses:
+      - land cover and land use masks and strata, including crop type and grassland management
+      - annual land cover extent by administrative unit or landscape
+      - ecosystem extent accounting
+    not_recommended_for:
+      - use: built-up area estimates
+        reason: the producers report that built-up land is overestimated at 30 m.
+      - use: mapping sparse vegetation or inland wetlands
+        reason: these classes had the lowest accuracy in the producers' validation.
+      - use: validating ESA WorldCover, or the reverse
+        reason: WorldCover 2020 is one of its inputs, so the two maps are not independent.
+      - use: detail finer than 30 m
+        reason: the grid cannot resolve small fields or narrow features.
+        use_instead: ESA WorldCover 2021 at 10 m (catalog record esa-worldcover-2021).
+
+processing:
+  - id: source
+    description: >
+      Rule-based merge of 24 land cover and auxiliary layers. Overall accuracy at Level 1 is 0.86
+      against independent reference samples.
+    derived_from:
+      - title: ESA WorldCover 10 m 2020
+        url: https://doi.org/10.5281/zenodo.5571936
+        version: v100
+      - title: GLAD Global Land Cover and Land Use Change
+        url: https://doi.org/10.3389/frsen.2022.856903
+      - title: GLC_FCS30D
+        url: https://doi.org/10.5194/essd-16-1353-2024
+
+data:
+  - name: cogs
+    description: One global cloud-optimized GeoTIFF per year.
+    locations:
+      - url: https://ceph.opengeohub.org/arco/lclu/
+    href_template: "ghlc_lcvmcdt_c_30m_sg_{year:%Y}0101_{year:%Y}1231_go01_epsg4326_v1.2.0_srl04.tif"
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 44 GB
+
+additional_assets:
+  - name: legend-level-1
+    description: QGIS style that colours the map by the 10 Level 1 groups.
+    roles: [describedby]
+    media_type: application/vnd.QGIS.qml+xml
+    locations:
+      - url: https://s3.ecodatacube.eu/ifad/ghlc_30m_lv1.qml
+  - name: legend-level-2
+    description: QGIS style for the 40 Level 2 classes.
+    roles: [describedby]
+    media_type: application/vnd.QGIS.qml+xml
+    locations:
+      - url: https://s3.ecodatacube.eu/ifad/ghlc_30m_lv2.qml
+
+additional_links:
+  - title: OpenGeoHub STAC collection
+    rel: describedby
+    url: https://stac.opengeohub.org/v1/collections/land.cover_ifad.mcdt_go
+    description: Source catalog entry, with the full list of input datasets.
+  - title: ESA WorldCover 2021
+    rel: related
+    id: esa-worldcover-2021
