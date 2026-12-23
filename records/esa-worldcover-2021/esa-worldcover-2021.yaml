@@ -93,7 +93,7 @@ citation:
 doi: 10.5281/zenodo.7254221
 
 created: "2026-10-15"
-updated: "2026-10-15"
+updated: "2026-12-23"
 
 spatial:
   bbox: [-180, -60, 180, 84]
@@ -154,7 +154,9 @@ cdh:
         reason: the 2020 (v100) and 2021 (v200) maps use different algorithms, so differences mix real and methodological change.
       - use: crop type, tree crop or pasture mapping
         reason: cropland is annual herbaceous crops only; plantations fall under tree cover and pasture under grassland.
-        use_instead: ESA WorldCereal for temporary crop extent and type, or a land use product.
+        use_instead: >
+          Global Harmonized Land Cover at 30 m (catalog record ghlc-30m) for crop type, tree crop
+          and pasture classes, or ESA WorldCereal for temporary crop extent and type.
 
 processing:
   - id: source
