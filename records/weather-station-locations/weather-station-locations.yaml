@@ -1,0 +1,180 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+
+id: weather-station-locations
+title: Weather station locations from GHCN-Daily and OSCAR/Surface
+version: "2026-12-23"
+series:
+  name: Africa Agriculture Adaptation Atlas
+  url: https://adaptationatlas.cgiar.org/
+description: >
+  Point locations of surface weather stations, merged from two public station lists: NOAA's Global
+  Historical Climatology Network Daily (GHCN-Daily) and the World Meteorological Organization's
+  OSCAR/Surface registry. Locations and basic attributes only, with no observations. A layer for
+  mapping how well an area is covered by ground stations.
+resource_type: dataset
+license: CC-BY-SA-4.0
+attribution: >
+  World Meteorological Organization (WMO) and Federal Office of Meteorology and Climatology
+  (MeteoSwiss); NOAA National Centers for Environmental Information.
+
+keywords:
+  - weather stations
+  - observing network
+  - station density
+  - WIGOS
+  - GHCN-D
+
+note: >
+  A listed station is not proof that it reports or that its data are shared. Two thirds of the
+  GHCN-Daily rows are stations that no longer report, and about 80% are in the United States,
+  Australia and Canada. For today's network, keep GHCN-Daily rows with last_year of 2025 or later
+  and OSCAR/Surface rows with status Operational. Only exact repeats of a coordinate are removed,
+  so a station in both lists with slightly different coordinates appears twice. A few
+  OSCAR/Surface elevations are wrong (up to 45,849 m).
+
+contact:
+  - organization: World Meteorological Organization
+    url: https://wmo.int/
+    roles: [licensor, producer]
+  - organization: NOAA National Centers for Environmental Information
+    url: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily
+    roles: [licensor, producer]
+  - name: Harold Achicanoy-Estrella
+    organization: Alliance of Bioversity International and CIAT
+    roles: [producer]
+  - name: Brayden Youngberg
+    organization: Alliance of Bioversity International and CIAT
+    email: b.youngberg@cgiar.org
+    roles: [processor, maintainer]
+
+citation:
+  title: Weather station locations from GHCN-Daily and OSCAR/Surface
+  authors:
+    - family: Achicanoy-Estrella
+      given: Harold
+    - organization: World Meteorological Organization
+    - organization: NOAA National Centers for Environmental Information
+  date: "2026-12-23"
+  publisher: CGIAR Climate Data Hub
+
+created: "2026-12-23"
+updated: "2026-12-23"
+
+spatial:
+  bbox: [-180, -90, 180, 90]
+  crs: EPSG:4326
+  geography: [world]
+
+temporal:
+  date: "2026-12-23"
+
+structures:
+  - name: stations
+    geometry_column: geometry
+    dimensions:
+      - name: station
+        type: location
+        description: >
+          Station identifier: the GHCN-Daily id, or the WIGOS station identifier for OSCAR/Surface
+          rows. Empty for 460 OSCAR/Surface rows.
+        data_type: string
+      - name: lon
+        type: x
+        description: Longitude.
+        unit: degree
+        data_type: float64
+      - name: lat
+        type: y
+        description: Latitude.
+        unit: degree
+        data_type: float64
+    variables:
+      - name: name
+        description: Station name as the source lists it.
+        data_type: string
+      - name: elevation
+        description: Station elevation above sea level. Empty where the source has none.
+        data_type: float64
+        unit: m
+      - name: first_year
+        description: >
+          First year with data for GHCN-Daily rows; year the station was established for
+          OSCAR/Surface rows.
+        data_type: int16
+      - name: last_year
+        description: >
+          Last year with data for GHCN-Daily rows; year the station closed for OSCAR/Surface rows,
+          empty while it is open.
+        data_type: int16
+      - name: status
+        description: Status the operator declared to WMO. Empty for GHCN-Daily rows.
+        data_type: string
+        categories:
+          - { value: Operational, label: Operational }
+          - { value: Partly operational, label: Partly operational }
+          - { value: Silent, label: Silent }
+          - { value: Closed, label: Closed }
+          - { value: Unknown, label: Unknown }
+      - name: source
+        description: List the row came from.
+        data_type: string
+        categories:
+          - { value: ghcn-daily, label: NOAA GHCN-Daily }
+          - { value: oscar-surface, label: WMO OSCAR/Surface }
+
+cdh:
+  domain: [climate]
+  usage:
+    intended_uses:
+      - station density and coverage by country or administrative unit
+      - finding stations near a site before requesting their records
+    not_recommended_for:
+      - use: counting stations that report today
+        reason: >
+          closed stations are included, and the OSCAR/Surface status is what the operator declared,
+          not a check that data arrive.
+      - use: weather observations
+        reason: the file holds locations only.
+
+processing:
+  - id: source
+    description: The two station lists as downloaded on 2026-12-23.
+    derived_from:
+      - title: GHCN-Daily station list (CC0-1.0)
+        url: https://www.ncei.noaa.gov/pub/data/ghcn/daily/ghcnd-stations.txt
+      - title: OSCAR/Surface station search (CC BY-SA 4.0)
+        url: https://oscar.wmo.int/surface/index.html
+  - id: merge
+    description: >
+      OSCAR/Surface cut to fixed land and lake stations, so ships, buoys, floats and aircraft are
+      dropped. The lists are then stacked and rows repeating a coordinate removed, keeping the
+      GHCN-Daily row. Years come from the GHCN-Daily inventory file and the OSCAR/Surface
+      established and closed dates.
+    date: "2026-12-23"
+    code:
+      url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/main/recipes/weather_station_locations.py
+      version: 34fc673
+
+data:
+  - name: stations
+    description: GeoParquet 1.1 of 159,884 points, 131,613 from GHCN-Daily and 28,271 from OSCAR/Surface.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/weather-station-locations/weather-station-locations.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/weather-station-locations/weather-station-locations.parquet
+        title: S3
+    processing_steps: [source, merge]
+    media_type: application/vnd.apache.parquet
+    file_size: 5.4 MB
+
+additional_links:
+  - title: OSCAR/Surface General Terms and Conditions
+    rel: license
+    url: https://oscar.wmo.int/surface/index.html#/faq/
+    description: Sets the CC BY-SA 4.0 licence and the attribution wording.
+  - title: GHCN-Daily readme
+    rel: describedby
+    url: https://www.ncei.noaa.gov/pub/data/ghcn/daily/readme.txt
