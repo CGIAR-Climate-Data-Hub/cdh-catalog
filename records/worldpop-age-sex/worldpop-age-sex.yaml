@@ -1,0 +1,165 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+
+id: worldpop-age-sex
+title: WorldPop population by age and sex, 1 km
+version: R2025A-v1
+series:
+  name: WorldPop
+  url: https://www.worldpop.org/
+description: >
+  Modelled annual estimates and projections of the number of people in each grid cell, by age group
+  and sex. WorldPop disaggregates census and official subnational counts onto settled cells with a
+  random forest model, then scales each country to the United Nations World Population Prospects
+  2024 total. A population exposure and vulnerability layer for hazard, health and food security
+  analysis.
+resource_type: dataset
+license: CC-BY-4.0
+
+keywords:
+  - gridded population
+  - demographics
+  - exposure
+  - Global2
+  - constrained
+  - UN-adjusted
+
+note: >
+  An alpha release that WorldPop may revise. Years after a country's latest census are projections.
+  Values are counts per cell, so sum them when aggregating; never average or resample them as a
+  density.
+
+contact:
+  - organization: WorldPop, University of Southampton
+    url: https://www.worldpop.org/
+    roles: [licensor, producer]
+  - name: Brayden Youngberg
+    organization: Alliance of Bioversity International and CIAT
+    email: b.youngberg@cgiar.org
+    roles: [processor, maintainer]
+
+doi: 10.5258/SOTON/WP00846
+
+created: "2026-12-23"
+updated: "2026-12-23"
+
+spatial:
+  bbox: [-180, -60, 180, 84]
+  crs: EPSG:4326
+  geography: [world]
+
+temporal:
+  start_date: "2015"
+  end_date: "2030"
+
+structures:
+  - name: zarr
+    dimensions:
+      - name: cell
+        type: xy
+        description: 30 arc-seconds (~1 km at the equator).
+        step: 0.008333333333333333
+        unit: degree
+      - name: year
+        type: temporal
+        description: Estimate for 1 January of each year.
+        extent: ["2015", "2030"]
+        step: P1Y
+      - name: age_group
+        type: age
+        description: >
+          Lower bound of the age group in years. The age_label coordinate carries the labels.
+        data_type: int64
+        categories:
+          - { value: 0, label: Under 1 }
+          - { value: 1, label: 1-4 }
+          - { value: 5, label: 5-9 }
+          - { value: 10, label: 10-14 }
+          - { value: 15, label: 15-19 }
+          - { value: 20, label: 20-24 }
+          - { value: 25, label: 25-29 }
+          - { value: 30, label: 30-34 }
+          - { value: 35, label: 35-39 }
+          - { value: 40, label: 40-44 }
+          - { value: 45, label: 45-49 }
+          - { value: 50, label: 50-54 }
+          - { value: 55, label: 55-59 }
+          - { value: 60, label: 60-64 }
+          - { value: 65, label: 65-69 }
+          - { value: 70, label: 70-74 }
+          - { value: 75, label: 75-79 }
+          - { value: 80, label: 80-84 }
+          - { value: 85, label: 85-89 }
+          - { value: 90, label: 90 and over }
+      - name: sex
+        type: sex
+        description: Sex. The sex_name coordinate carries the labels.
+        data_type: string
+        categories:
+          - { value: f, label: Female }
+          - { value: m, label: Male }
+    variables:
+      - name: population
+        description: >
+          Number of people in the cell. Stored as hundredths of a person with a scale factor of
+          0.01, which xarray and GDAL apply on read.
+        data_type: int32
+        unit: "1"
+        nodata: -1
+
+cdh:
+  domain: [socioeconomic]
+  usage:
+    intended_uses:
+      - population exposure to climate hazards by age and sex
+      - denominators for health, nutrition and service coverage indicators
+      - population totals for administrative units, catchments or other zones
+    not_recommended_for:
+      - use: year-to-year change in small areas
+        reason: >
+          national scaling and modelled settlement growth can produce spatial discontinuities
+          between years.
+      - use: counts for a single cell or settlement
+        reason: values are modelled from administrative totals, and accuracy varies by country.
+        use_instead: WorldPop bottom-up estimates or census small-area counts where they exist.
+
+processing:
+  - id: source
+    description: Global 1 km mosaics of the constrained, UN-adjusted age and sex structures.
+    derived_from:
+      - title: WorldPop age and sex structures, global mosaics 2015-2030, 1 km
+        url: https://hub.worldpop.org/geodata/listing?id=140
+        version: R2025A v1
+  - id: cloud-optimize
+    description: >
+      The 40 female and male GeoTIFFs of each year stacked into one Zarr array, with coordinates
+      snapped to an exact 1/120 degree grid. The both-sexes files are left out.
+    date: "2026-12-23"
+    code:
+      url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/main/recipes/worldpop_age_sex.py
+      version: 1c6326e
+
+data:
+  - name: zarr
+    description: >
+      Zarr store with one population array over year, age_group, sex, y and x. A chunk holds every
+      age and sex for one year over 2 degrees. Needs GDAL 3.12 or zarr-python 3.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/worldpop-age-sex-1km-ua-r2025a-v1/worldpop-age-sex-1km-ua-r2025a-v1.zarr
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/worldpop-age-sex-1km-ua-r2025a-v1/worldpop-age-sex-1km-ua-r2025a-v1.zarr
+        title: S3
+    processing_steps: [source, cloud-optimize]
+    media_type: application/vnd.zarr; version=3
+    file_size: 22.6 GB
+
+additional_links:
+  - title: Release statement
+    rel: describedby
+    url: https://data.worldpop.org/repo/prj/Global_2015_2030/R2025A/doc/Global2_Release_Statement_R2025A_v1.pdf
+    description: Methods, inputs, assumptions and limitations.
+  - title: Choosing the right WorldPop population data
+    rel: about
+    url: https://www.worldpop.org/choosing-the-right-worldpop-population-data-for-you/
