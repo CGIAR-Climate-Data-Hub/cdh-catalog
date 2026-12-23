@@ -75,46 +75,86 @@ structures:
         data_type: uint8
         nodata: 255
         categories:
-          - { value: 1, label: 1.1 Built-up }
-          - { value: 2, label: 2.1 Annual crops - soybean }
-          - { value: 3, label: 2.2 Annual crops - maize }
-          - { value: 4, label: 2.3 Annual crops - rice }
-          - { value: 5, label: 2.4 Annual crops - other }
-          - { value: 6, label: 2.5 Perennial crops - coffee }
-          - { value: 7, label: 2.6 Perennial crops - cocoa }
-          - { value: 8, label: 2.7 Perennial crops - rubber }
-          - { value: 9, label: 2.8 Perennial crops - palm }
-          - { value: 10, label: 3.1 Cultivated grassland }
-          - { value: 11, label: 3.2 Natural grassland }
-          - { value: 12, label: "4.1 Tree cover, broadleaved, evergreen, open" }
-          - { value: 13, label: "4.2 Tree cover, broadleaved, evergreen, closed" }
-          - { value: 14, label: "4.3 Tree cover, broadleaved, deciduous, closed to open (>15%)" }
-          - { value: 15, label: "4.4 Tree cover, broadleaved, deciduous, closed (>40%)" }
-          - { value: 16, label: "4.5 Tree cover, needleleaved, evergreen, closed to open (>15%)" }
-          - { value: 17, label: "4.6 Tree cover, needleleaved, evergreen, closed (>40%)" }
-          - { value: 18, label: "4.7 Tree cover, needleleaved, deciduous, closed to open (>15%)" }
-          - { value: 19, label: "4.8 Tree cover, needleleaved, deciduous closed (>40%)" }
-          - { value: 20, label: "4.9 Tree cover, mixed leaf type, open (broadleaved and needleleaved)" }
-          - { value: 21, label: "4.10 Tree cover, mixed leaf type, closed (broadleaved and needleleaved)" }
-          - { value: 22, label: 4.11 Flooded tree cover open }
-          - { value: 23, label: 4.12 Flooded tree cover closed }
-          - { value: 24, label: 4.13 Other flooded tree cover }
-          - { value: 25, label: 4.14 Other tree cover }
-          - { value: 26, label: 5.1 Shrubland and heathland }
-          - { value: 27, label: 6.1 True desert }
-          - { value: 28, label: 6.2 Semi-arid }
-          - { value: 29, label: 6.3 Semi-arid shrubland }
-          - { value: 30, label: 6.5 Rocks and mountain peaks }
-          - { value: 31, label: 6.4 Snow and ice }
-          - { value: 32, label: 7.1 Wetland - sparse vegetation }
-          - { value: 33, label: 7.2 Wetland - grassland }
-          - { value: 34, label: 7.3 Wetland - shrubland }
-          - { value: 35, label: 8.1 Water - permanent }
-          - { value: 36, label: 8.2 Water - seasonal }
-          - { value: 37, label: 9.1 Mangrove }
-          - { value: 38, label: 9.2 Coastal wetlands }
-          - { value: 39, label: 9.3 Beaches and dunes }
-          - { value: 40, label: 10.1 Aquaculture }
+          - value: 1
+            label: 1.1 Built-up
+          - value: 2
+            label: 2.1 Annual crops - soybean
+          - value: 3
+            label: 2.2 Annual crops - maize
+          - value: 4
+            label: 2.3 Annual crops - rice
+          - value: 5
+            label: 2.4 Annual crops - other
+          - value: 6
+            label: 2.5 Perennial crops - coffee
+          - value: 7
+            label: 2.6 Perennial crops - cocoa
+          - value: 8
+            label: 2.7 Perennial crops - rubber
+          - value: 9
+            label: 2.8 Perennial crops - palm
+          - value: 10
+            label: 3.1 Cultivated grassland
+          - value: 11
+            label: 3.2 Natural grassland
+          - value: 12
+            label: "4.1 Tree cover, broadleaved, evergreen, open"
+          - value: 13
+            label: "4.2 Tree cover, broadleaved, evergreen, closed"
+          - value: 14
+            label: "4.3 Tree cover, broadleaved, deciduous, closed to open (>15%)"
+          - value: 15
+            label: "4.4 Tree cover, broadleaved, deciduous, closed (>40%)"
+          - value: 16
+            label: "4.5 Tree cover, needleleaved, evergreen, closed to open (>15%)"
+          - value: 17
+            label: "4.6 Tree cover, needleleaved, evergreen, closed (>40%)"
+          - value: 18
+            label: "4.7 Tree cover, needleleaved, deciduous, closed to open (>15%)"
+          - value: 19
+            label: "4.8 Tree cover, needleleaved, deciduous closed (>40%)"
+          - value: 20
+            label: "4.9 Tree cover, mixed leaf type, open (broadleaved and needleleaved)"
+          - value: 21
+            label: "4.10 Tree cover, mixed leaf type, closed (broadleaved and needleleaved)"
+          - value: 22
+            label: 4.11 Flooded tree cover open
+          - value: 23
+            label: 4.12 Flooded tree cover closed
+          - value: 24
+            label: 4.13 Other flooded tree cover
+          - value: 25
+            label: 4.14 Other tree cover
+          - value: 26
+            label: 5.1 Shrubland and heathland
+          - value: 27
+            label: 6.1 True desert
+          - value: 28
+            label: 6.2 Semi-arid
+          - value: 29
+            label: 6.3 Semi-arid shrubland
+          - value: 30
+            label: 6.5 Rocks and mountain peaks
+          - value: 31
+            label: 6.4 Snow and ice
+          - value: 32
+            label: 7.1 Wetland - sparse vegetation
+          - value: 33
+            label: 7.2 Wetland - grassland
+          - value: 34
+            label: 7.3 Wetland - shrubland
+          - value: 35
+            label: 8.1 Water - permanent
+          - value: 36
+            label: 8.2 Water - seasonal
+          - value: 37
+            label: 9.1 Mangrove
+          - value: 38
+            label: 9.2 Coastal wetlands
+          - value: 39
+            label: 9.3 Beaches and dunes
+          - value: 40
+            label: 10.1 Aquaculture
 
 cdh:
   domain: [land]
