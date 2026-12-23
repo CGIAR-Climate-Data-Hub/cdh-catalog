@@ -135,7 +135,7 @@ processing:
   - id: cloud-optimize
     description: >
       The 40 female and male GeoTIFFs of each year stacked into one Zarr array, with coordinates
-      snapped to an exact 1/120 degree grid. The both-sexes files are left out.
+      snapped to an exact 1/120 degree grid.
     date: "2026-12-23"
     code:
       url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/main/recipes/worldpop_age_sex.py
