@@ -42,6 +42,9 @@ contact:
   - organization: NOAA National Centers for Environmental Information
     url: https://www.ncei.noaa.gov/products/land-based-station/global-historical-climatology-network-daily
     roles: [licensor, producer]
+  - name: Harold Achicanoy
+    organization: Alliance of Bioversity International and CIAT
+    roles: [producer]
   - name: Brayden Youngberg
     organization: Alliance of Bioversity International and CIAT
     email: b.youngberg@cgiar.org
@@ -50,6 +53,8 @@ contact:
 citation:
   title: Weather station locations from GHCN-Daily and OSCAR/Surface
   authors:
+    - family: Achicanoy
+      given: Harold
     - organization: World Meteorological Organization
     - organization: NOAA National Centers for Environmental Information
   date: "2026-12-23"
