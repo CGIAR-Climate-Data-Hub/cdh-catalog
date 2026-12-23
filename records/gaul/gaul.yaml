@@ -1,0 +1,218 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+
+id: gaul
+title: Global Administrative Unit Layers (GAUL)
+version: "2025"
+description: >
+  Country, first-level and second-level administrative boundaries, compiled by the Food and
+  Agriculture Organization of the United Nations (FAO) from United Nations and national sources.
+  Every unit has a numeric GAUL code and an ISO3 code, and the three levels nest exactly. A base
+  layer and join key for subnational statistics, zonal statistics and maps.
+resource_type: dataset
+license: CC-BY-4.0
+attribution: >
+  FAO. 2025. Global Administrative Unit Layers (GAUL). [Accessed on [DD Month YYYY]].
+  https://data.apps.fao.org/?lang=en. Licence: CC-BY-4.0
+
+keywords:
+  - administrative boundaries
+  - subnational boundaries
+  - admin0
+  - admin1
+  - admin2
+
+note: >
+  Not an authoritative boundary set. Disputed areas are rows of their own, with an iso3_code that
+  starts with "x". GAUL codes are reissued whenever a shape changes, so never join another GAUL
+  release by code. Where a country publishes no units at a level, the name is "Administrative Unit
+  Not Available". The Hub copy drops FAO's waterbody polygons, so it is land only.
+
+contact:
+  - organization: Food and Agriculture Organization of the United Nations
+    url: https://www.fao.org/agroinformatics/en
+    email: FAO-Data@fao.org
+    roles: [licensor, producer]
+  - name: Brayden Youngberg
+    organization: Alliance of Bioversity International and CIAT
+    email: b.youngberg@cgiar.org
+    roles: [processor, maintainer]
+
+citation:
+  title: Global Administrative Unit Layers (GAUL)
+  authors:
+    - organization: Food and Agriculture Organization of the United Nations
+  date: "2025"
+  publisher: FAO Agro-Informatics Platform
+  url: https://data.apps.fao.org/catalog/dataset/global-administrative-unit-layers-gaul-2025
+
+created: "2026-10-15"
+updated: "2026-12-23"
+
+spatial:
+  bbox: [-180, -89.9, 180, 83.63]
+  crs: EPSG:4326
+  geography: [world]
+
+temporal:
+  date: "2025"
+
+structures:
+  - name: adm0
+    geometry_column: geometry
+    dimensions:
+      - &gaul0_code
+        name: gaul0_code
+        type: location
+        description: GAUL country code. Unique across all three levels.
+        data_type: int64
+      - &iso3_code
+        name: iso3_code
+        type: location
+        description: ISO 3166-1 alpha-3 code. Disputed areas use an "x" prefix, such as xAB.
+        data_type: string
+    variables:
+      - &gaul0_name
+        name: gaul0_name
+        description: Country or territory short name.
+        data_type: string
+      - &map_code
+        name: map_code
+        description: >
+          ISO3 code to join statistics on. Differs from iso3_code only for Greenland (DNK) and
+          Arunachal Pradesh (IND).
+        data_type: string
+      - &continent
+        name: continent
+        description: Continent of the unit.
+        data_type: string
+        categories:
+          - { value: Africa, label: Africa }
+          - { value: America, label: America }
+          - { value: Antarctica, label: Antarctica }
+          - { value: Asia, label: Asia }
+          - { value: Europe, label: Europe }
+          - { value: Oceania, label: Oceania }
+  - name: adm1
+    geometry_column: geometry
+    dimensions:
+      - &gaul1_code
+        name: gaul1_code
+        type: location
+        description: GAUL first-level unit code. Unique across all three levels.
+        data_type: int64
+      - *gaul0_code
+      - *iso3_code
+    variables:
+      - &gaul1_name
+        name: gaul1_name
+        description: First-level unit name in the Latin alphabet, with native diacritics.
+        data_type: string
+      - *gaul0_name
+      - *map_code
+      - *continent
+      - &disp_en
+        name: disp_en
+        description: Display label, the unit names from the lowest level up, comma separated.
+        data_type: string
+  - name: adm2
+    geometry_column: geometry
+    dimensions:
+      - name: gaul2_code
+        type: location
+        description: GAUL second-level unit code. Unique across all three levels.
+        data_type: int64
+      - *gaul1_code
+      - *gaul0_code
+      - *iso3_code
+    variables:
+      - name: gaul2_name
+        description: Second-level unit name in the Latin alphabet, with native diacritics.
+        data_type: string
+      - *gaul1_name
+      - *gaul0_name
+      - *map_code
+      - *continent
+      - *disp_en
+
+cdh:
+  domain: [boundaries]
+  usage:
+    intended_uses:
+      - join key and boundaries for subnational statistics coded to GAUL or ISO3
+      - aggregating gridded data to countries and first and second-level units
+      - base layer for maps that follow the United Nations international borders
+    not_recommended_for:
+      - use: legal or official boundary determination
+        reason: FAO states the layer is operational, not authoritative.
+        use_instead: the national mapping agency.
+      - use: local or parcel-level mapping
+        reason: FAO simplified the shapes at 0.01 degrees, about 1 km.
+
+processing:
+  - id: source
+    description: FAO's shapefiles for levels 1 and 2. FAO publishes no level 0.
+    derived_from:
+      - title: Administrative boundaries (level 1) - GAUL 2025
+        url: https://storage.googleapis.com/fao-maps-catalog-data/boundaries/GAUL_2025_L1.zip
+        version: "2025"
+      - title: Administrative boundaries (level 2) - GAUL 2025
+        url: https://storage.googleapis.com/fao-maps-catalog-data/boundaries/GAUL_2025_L2.zip
+        version: "2025"
+  - id: parquet
+    description: >
+      Waterbody polygons and 16 Australian rows with no shape removed, invalid polygons repaired,
+      and six attribute typos fixed. Level 0 is level 1 dissolved on gaul0_code. Rows are sorted
+      by iso3_code, so one country reads from a few row groups.
+    date: "2026-10-15"
+    code:
+      url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/main/recipes/gaul.py
+      version: 837b6ab
+
+data:
+  - name: adm0
+    structures: [adm0]
+    description: GeoParquet 1.1 of 271 countries and territories, 21 of them disputed areas.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/gaul-2025/adm0.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/gaul-2025/adm0.parquet
+        title: S3
+    processing_steps: [source, parquet]
+    media_type: application/vnd.apache.parquet
+    file_size: 220 MB
+  - name: adm1
+    structures: [adm1]
+    description: GeoParquet 1.1 of 3,095 first-level units.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/gaul-2025/adm1.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/gaul-2025/adm1.parquet
+        title: S3
+    processing_steps: [source, parquet]
+    media_type: application/vnd.apache.parquet
+    file_size: 259 MB
+  - name: adm2
+    structures: [adm2]
+    description: GeoParquet 1.1 of 43,734 second-level units.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/cdh/data/gaul-2025/adm2.parquet
+        title: HTTPS
+      - url: s3://digital-atlas/cdh/data/gaul-2025/adm2.parquet
+        title: S3
+    processing_steps: [source, parquet]
+    media_type: application/vnd.apache.parquet
+    file_size: 422 MB
+
+additional_links:
+  - title: GAUL 2025 on the FAO data catalog
+    rel: describedby
+    url: https://data.apps.fao.org/catalog/dataset/global-administrative-unit-layers-gaul-2025
+    description: >
+      Terms of use, per-country sources, change logs and the lists of new and retired codes.
+  - title: GAUL 2024 technical guidelines
+    rel: describedby
+    url: https://doi.org/10.4060/cd4262en
+    description: The latest issued. Attribute table, code ranges and update rules.
