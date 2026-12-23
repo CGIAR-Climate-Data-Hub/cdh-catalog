@@ -156,7 +156,7 @@ processing:
     date: "2026-12-23"
     code:
       url: https://github.com/CGIAR-Climate-Data-Hub/cdh-data-pipeline/blob/main/recipes/weather_station_locations.py
-      version: 22f98da
+      version: 34fc673
 
 data:
   - name: stations
