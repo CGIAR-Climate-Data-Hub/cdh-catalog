@@ -1,0 +1,797 @@
+# yaml-language-server: $schema=https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/schemas/profiles/cdh.schema.bundled.json
+cdh_schema_version: v0.5.0
+extensions:
+  - https://cgiar-climate-data-hub.github.io/cdh-metadata-standard/v0.5.0/extensions/cdh/schema.json
+
+id: africa-ssa-agroclimatic-zones
+title: >-
+  Agro-climatic zones of Africa south of the Sahara from CHIRPS v3, CHIRTS-ERA5 and ETOPO 2022,
+  1991-2020
+version: v2026.12
+description: >-
+  Maps that group every 5 km cell of Africa south of the Sahara with places of similar climate for
+  crops, for the years 1991 to 2020. The main map has 32 named zones (31 occur): each cell is
+  classed by its warmth over the year (cool, moderately cool, warm or hot: a mean temperature of up
+  to 15, 15 to 20, 20 to 25 or above 25 °C, from growing degree days above 0 °C), its dryness (arid,
+  semi-arid, dry sub-humid or humid: yearly rainfall divided by the water the air could take up, an
+  aridity index) and whether it has one or two rainy seasons a year; for example "hot, semi-arid,
+  one rainy season". Three maps are given beside it: the climate zones of the Global Yield Gap
+  Atlas, with that atlas's own class limits, recomputed from these data, for comparison with its
+  zones worldwide; the eight classes of the FAO agro-ecological zones (warm or cool, arid to humid,
+  plus the subtropics) in the form HarvestChoice published for Africa in 2015, so that users of that
+  earlier map can compare; and the four warmth bands on their own, which carry crop cycle lengths
+  between places better than any combination tested. The values behind the classes are published
+  too: degree days, rainfall, evaporative demand, aridity, temperature seasonality, length of the
+  growing period, number of rainy seasons and height above sea level. Rainfall is CHIRPS v3;
+  temperature is CHIRTS-ERA5, corrected cell by cell against weather stations; height is ETOPO 2022.
+  Against the HarvestChoice map, 29 % of the crop area of Africa south of the Sahara changes class,
+  most of it where cool highland classes have become warm.
+resource_type: dataset
+license: CC-BY-4.0
+attribution: >-
+  Contains CHIRPS v3 and CHIRTS-ERA5 from the Climate Hazards Center, UC Santa Barbara (CHIRTS-ERA5
+  built on ERA5 from ECMWF and the Copernicus Climate Change Service); ETOPO 2022 from NOAA National
+  Centers for Environmental Information; station records used to correct the temperatures from
+  Meteostat and the national services' CLIMAT reports, NOAA NCEI Global Surface Summary of the Day,
+  and GLBD-FED (Yang et al. 2026); country boundaries from FAO GAUL 2024. Zone class limits from the
+  Global Yield Gap Atlas (University of Nebraska-Lincoln and Wageningen University & Research).
+
+keywords:
+  [
+    agro-climatic zones,
+    agro-ecological zones,
+    climate zones,
+    growing degree days,
+    aridity index,
+    reference evapotranspiration,
+    temperature seasonality,
+    length of growing period,
+    rainy seasons,
+    bimodal rainfall,
+    elevation,
+    rainfall,
+    temperature,
+    CHIRPS,
+    CHIRTS-ERA5,
+    ETOPO 2022,
+    Global Yield Gap Atlas,
+    sub-Saharan Africa,
+  ]
+
+note: >-
+  Class limits of the main map are Pending expert review and were fixed before the maps were
+  tested. Warmth: mean temperature 15, 20 and 25 °C (FAO's cool and moderately cool tropics, and a
+  25 °C that splits the hot lowlands from the warm plateaus). Dryness: UNEP aridity index 0.2, 0.5
+  and 0.65, hyper-arid merged into arid. Code = warmth × 100 + dryness × 10 + rainy seasons, for
+  example 421: hot, semi-arid, one rainy season. Moving every warmth limit by 1 °C, or every dryness
+  limit by 10 %, moves 9 to 16 % of the crop area to another zone. The Global Yield Gap Atlas map
+  uses the atlas's limits unchanged, so its codes match the atlas; moving them as above moves 24 to
+  57 % of the crop area. Shares of crop area are of MapSPAM 2020 physical crop area (Adaptation
+  Atlas version), 218 million hectares on the mapped cells.
+
+  Known limits. The humid class is broad: hot, humid, one rainy season holds 31 % of the crop area.
+  On the Global Yield Gap Atlas map 51 % of the crop area falls in its warmest degree-day class and
+  97 % in its lowest seasonality class. Dryness is Hargreaves evaporative demand against rainfall,
+  not a crop water balance; the growing period is a 100 mm soil bucket without soil maps. The
+  temperature source is corrected cell by cell for its long-term level (cc4a-hazards decisions 0010
+  and 0027, linked below); near coasts and large lakes its minimum stays too warm, so degree days
+  there are less reliable. One or two rainy seasons come from 1991 to 2024 rainfall, other values
+  from 1991 to 2020. No trial data enter the maps; trial data (CAROB, ERA) only guided the choice of
+  warmth bands, and whether their non-commercial share-alike terms pass to the maps, like whether
+  the WMO Resolution 40 terms of some station data apply to the fitted correction, is Pending
+  expert review.
+
+contact:
+  - organization: Alliance of Bioversity International and CIAT
+    url: https://alliancebioversityciat.org/
+    roles: [licensor, producer]
+  - name: Peter Steward
+    organization: Alliance of Bioversity International and CIAT
+    email: p.steward@cgiar.org
+    roles: [processor, point-of-contact, maintainer]
+
+citation:
+  title: >-
+    Agro-climatic zones of Africa south of the Sahara from CHIRPS v3, CHIRTS-ERA5 and ETOPO 2022,
+    1991-2020
+  authors:
+    - family: Steward
+      given: Peter
+      orcid: https://orcid.org/0000-0003-3985-4911
+  date: "2026"
+  publisher: Alliance of Bioversity International and CIAT
+
+related_publications:
+  - doi: 10.1016/j.fcr.2012.11.023
+    citation:
+      title: Use of agro-climatic zones to upscale simulated crop yield potential
+      authors: [{ family: van Wart, given: J. }]
+      date: "2013"
+      publisher: Field Crops Research
+  - doi: 10.1016/j.fcr.2015.03.005
+    citation:
+      title: "From field to atlas: upscaling of location-specific yield gap estimates"
+      authors: [{ family: van Bussel, given: L. G. J. }]
+      date: "2015"
+      publisher: Field Crops Research
+  - doi: 10.13031/2013.26773
+    citation:
+      title: Reference crop evapotranspiration from temperature
+      authors:
+        [{ family: Hargreaves, given: G. H. }, { family: Samani, given: Z. A. }]
+      date: "1985"
+      publisher: Applied Engineering in Agriculture
+  - doi: 10.1002/2016JD025428
+    citation:
+      title: The onset and cessation of seasonal rainfall over Africa
+      authors:
+        [
+          { family: Dunning, given: C. M. },
+          { family: Black, given: E. C. L. },
+          { family: Allan, given: R. P. },
+        ]
+      date: "2016"
+      publisher: "Journal of Geophysical Research: Atmospheres"
+  - doi: 10.1016/j.cageo.2007.05.001
+    citation:
+      title: "About regression-kriging: from equations to case studies"
+      authors:
+        [
+          { family: Hengl, given: T. },
+          { family: Heuvelink, given: G. B. M. },
+          { family: Rossiter, given: D. G. },
+        ]
+      date: "2007"
+      publisher: Computers & Geosciences
+  - doi: 10.1038/s41597-026-07096-4
+    citation:
+      title: The Climate Hazards Center Infrared Precipitation with Stations, Version 3
+      authors: [{ family: Funk, given: C. }]
+      date: "2026"
+      publisher: Scientific Data
+  - doi: 10.1038/s41597-022-01493-1
+    citation:
+      title: Version 3 of the Global Aridity Index and Potential Evapotranspiration Database
+      authors:
+        [
+          { family: Zomer, given: R. J. },
+          { family: Xu, given: J. },
+          { family: Trabucco, given: A. },
+        ]
+      date: "2022"
+      publisher: Scientific Data
+
+created: "2026-12-16"
+updated: "2026-12-20"
+
+spatial:
+  bbox: [-17.5, -34.85, 51.4, 25.0]
+  crs: EPSG:4326
+  geography: [africa]
+
+temporal:
+  start_date: "1991"
+  end_date: "2020"
+
+structures:
+  - name: zones
+    dimensions:
+      - name: cell
+        type: xy
+        description: >-
+          Regular 0.05-degree grid (about 5.5 km), the CHIRPS v3 grid: 1,382 by 1,200 cells, west
+          -17.6, north 25.0, latitude runs north to south. Twelve single-band rasters share it: five
+          hold classes (16-bit integers, 0 = no data), each with a legend table; seven hold the values
+          behind them (32-bit floats, NaN = no data).
+        step: 0.05
+        unit: degree
+    variables:
+      - name: cc4a-zones
+        description: >-
+          The main map: warmth band × 100 + dryness class × 10 + rainy seasons, for example 421 = hot,
+          semi-arid, one rainy season. 32 possible zones, 31 present. Names in legend-cc4a-zones.csv.
+        data_type: int16
+        nodata: 0
+        categories:
+          - value: 111
+            label: Cool, arid, one rainy season
+          - value: 112
+            label: Cool, arid, two rainy seasons
+          - value: 121
+            label: Cool, semi-arid, one rainy season
+          - value: 122
+            label: Cool, semi-arid, two rainy seasons
+          - value: 131
+            label: Cool, dry sub-humid, one rainy season
+          - value: 132
+            label: Cool, dry sub-humid, two rainy seasons
+          - value: 141
+            label: Cool, humid, one rainy season
+          - value: 142
+            label: Cool, humid, two rainy seasons
+          - value: 211
+            label: Moderately cool, arid, one rainy season
+          - value: 212
+            label: Moderately cool, arid, two rainy seasons
+          - value: 221
+            label: Moderately cool, semi-arid, one rainy season
+          - value: 222
+            label: Moderately cool, semi-arid, two rainy seasons
+          - value: 231
+            label: Moderately cool, dry sub-humid, one rainy season
+          - value: 232
+            label: Moderately cool, dry sub-humid, two rainy seasons
+          - value: 241
+            label: Moderately cool, humid, one rainy season
+          - value: 242
+            label: Moderately cool, humid, two rainy seasons
+          - value: 311
+            label: Warm, arid, one rainy season
+          - value: 312
+            label: Warm, arid, two rainy seasons
+          - value: 321
+            label: Warm, semi-arid, one rainy season
+          - value: 322
+            label: Warm, semi-arid, two rainy seasons
+          - value: 331
+            label: Warm, dry sub-humid, one rainy season
+          - value: 332
+            label: Warm, dry sub-humid, two rainy seasons
+          - value: 341
+            label: Warm, humid, one rainy season
+          - value: 342
+            label: Warm, humid, two rainy seasons
+          - value: 411
+            label: Hot, arid, one rainy season
+          - value: 412
+            label: Hot, arid, two rainy seasons
+          - value: 421
+            label: Hot, semi-arid, one rainy season
+          - value: 422
+            label: Hot, semi-arid, two rainy seasons
+          - value: 431
+            label: Hot, dry sub-humid, one rainy season
+          - value: 432
+            label: Hot, dry sub-humid, two rainy seasons
+          - value: 441
+            label: Hot, humid, one rainy season
+          - value: 442
+            label: Hot, humid, two rainy seasons
+      - name: gyga-zones
+        description: >-
+          Global Yield Gap Atlas climate zone, rebuilt with the atlas's class limits: degree-day class
+          × 1000 + (aridity class - 1) × 100 + seasonality class, for example 6501. 300 possible codes,
+          115 present. Class limits in legend-gyga-zones.csv.
+        data_type: int16
+        nodata: 0
+      - name: warmth-bands
+        description: >-
+          1 cool (mean temperature 15 °C or less), 2 moderately cool (15 to 20 °C), 3 warm (20 to
+          25 °C), 4 hot (above 25 °C); mean temperature is degree days above 0 °C divided by 365.25.
+        data_type: int16
+        nodata: 0
+        categories:
+          - value: 1
+            label: Cool
+            description: Mean temperature 15 °C or less; up to 5,479 degree days above 0 °C a year.
+          - value: 2
+            label: Moderately cool
+            description: Mean temperature 15 to 20 °C; above 5,479 to 7,305 degree days above 0 °C a year.
+          - value: 3
+            label: Warm
+            description: Mean temperature 20 to 25 °C; above 7,305 to 9,131 degree days above 0 °C a year.
+          - value: 4
+            label: Hot
+            description: Mean temperature above 25 °C; above 9,131 degree days above 0 °C a year.
+      - name: fao-aez8
+        description: >-
+          FAO agro-ecological zone in HarvestChoice's eight-class form: 1 to 4 warm humid, sub-humid,
+          semi-arid, arid; 5 subtropical; 6 to 9 cool humid, sub-humid, semi-arid, arid. Rules in
+          legend-fao-aez8.csv.
+        data_type: int16
+        nodata: 0
+        categories:
+          - value: 1
+            label: Warm humid
+            description: Growing period more than 270 days; growing-period mean above 20 °C.
+          - value: 2
+            label: Warm sub-humid
+            description: Growing period 180 to 270 days; growing-period mean above 20 °C.
+          - value: 3
+            label: Warm semi-arid
+            description: Growing period 75 to 180 days; growing-period mean above 20 °C.
+          - value: 4
+            label: Warm arid
+            description: Growing period less than 75 days; growing-period mean above 20 °C.
+          - value: 5
+            label: Subtropical
+            description: A month below 18 °C at sea level.
+          - value: 6
+            label: Cool humid
+            description: Growing period more than 270 days; growing-period mean 20 °C or less.
+          - value: 7
+            label: Cool sub-humid
+            description: Growing period 180 to 270 days; growing-period mean 20 °C or less.
+          - value: 8
+            label: Cool semi-arid
+            description: Growing period 75 to 180 days; growing-period mean 20 °C or less.
+          - value: 9
+            label: Cool arid
+            description: Growing period less than 75 days; growing-period mean 20 °C or less.
+      - name: rainy-seasons
+        description: 1 one rainy season a year (or too dry to tell), 2 two.
+        data_type: int16
+        nodata: 0
+        categories:
+          - value: 1
+            label: One rainy season (or dry)
+          - value: 2
+            label: Two rainy seasons
+      - name: degree-days
+        description: Growing degree days above 0 °C a year, mean of 1991 to 2020.
+        unit: °C d
+        data_type: float32
+        nodata: "NaN"
+      - name: rainfall
+        description: Rainfall a year, mean of 1991 to 2020.
+        unit: mm
+        data_type: float32
+        nodata: "NaN"
+      - name: reference-et
+        description: >-
+          Water the air could take up from a reference crop a year (Hargreaves reference
+          evapotranspiration), mean of 1991 to 2020.
+        unit: mm
+        data_type: float32
+        nodata: "NaN"
+      - name: aridity-index
+        description: Rainfall divided by reference evapotranspiration; lower is drier.
+        unit: "1"
+        data_type: float32
+        nodata: "NaN"
+      - name: temperature-seasonality
+        description: Standard deviation of the twelve monthly mean temperatures, 1991 to 2020.
+        unit: °C
+        data_type: float32
+        nodata: "NaN"
+      - name: growing-period
+        description: Days a year with enough water and warmth for crops to grow, mean of 1991 to 2020.
+        unit: days
+        data_type: float32
+        nodata: "NaN"
+      - name: elevation
+        description: Mean height of the cell above sea level, ETOPO 2022.
+        unit: m
+        data_type: float32
+        nodata: "NaN"
+
+processing:
+  - id: source
+    description: >-
+      Daily rainfall (CHIRPS v3) and maximum and minimum temperature (CHIRTS-ERA5) copied for the box
+      and the years 1991 to 2024 from the pinned Zarr stores, and checked.
+    derived_from:
+      - title: CHIRPS v3 daily, Zarr store at revision 17f9c1fb627877c1863c1c677fb93103fc435b5b
+        url: https://huggingface.co/datasets/aaguilar90/chirps-v3-daily-rnl/tree/17f9c1fb627877c1863c1c677fb93103fc435b5b
+      - title: CHIRPS v3 daily precipitation (Hub record)
+        id: chirps-v3-daily
+        version: v3.0
+      - title: CHIRTS-ERA5 daily, Zarr store at revision 828b1959e623366c776069b881234316698b3471
+        url: https://huggingface.co/datasets/aaguilar90/chirts-era5-daily/tree/828b1959e623366c776069b881234316698b3471
+      - title: CHIRTS-ERA5 daily temperature (Hub record)
+        id: chirts-era5-daily
+    code:
+      url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/src/cc4a_hazards/acquire.py
+  - id: temperature-correction
+    description: >-
+      Offsets of the maximum and of the minimum temperature estimated in every cell by
+      regression-kriging of station offsets (634 stations for the maximum, 210 for the minimum,
+      2015 to 2024), with ETOPO 2022 height, roughness and distance to the sea among the covariates.
+    derived_from:
+      - title: ETOPO 2022 global relief model (60 arc-second version)
+        url: https://doi.org/10.25921/fd45-gt74
+      - title: Meteostat monthly station data (CLIMAT)
+        url: https://meteostat.net
+      - title: NOAA NCEI Global Surface Summary of the Day
+        url: https://www.ncei.noaa.gov/access/metadata/landing-page/bin/iso?id=gov.noaa.ncdc:C00516
+      - title: GLBD-FED daily station temperatures
+        url: https://doi.org/10.5281/zenodo.17895292
+    code:
+      url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/src/cc4a_hazards/tmax_offset.py
+  - id: dekads
+    description: Ten-day sums of rainfall, corrected temperature and degree days above 0, 8 and 10 °C.
+    code:
+      url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/src/cc4a_hazards/dekad_cube.py
+  - id: rainy-seasons
+    description: One or two rainy seasons per cell from the yearly rainfall cycle (Dunning et al. 2016).
+    code:
+      url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/src/cc4a_hazards/onset.py
+  - id: zone-values
+    description: >-
+      1991-2020 climatologies per cell: degree days, rainfall, Hargreaves evaporative demand,
+      aridity, temperature seasonality, length of growing period; mean ETOPO 2022 height.
+    code:
+      url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/src/cc4a_hazards/zone_layers.py
+  - id: zone-classes
+    description: Classes and zone codes of every cell; cells outside the country grid get none.
+    derived_from:
+      - title: Global Yield Gap Atlas climate zones (class limits)
+        url: https://yieldgap.com/pages/main.xhtml?view=climate_zones
+    code:
+      url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/src/cc4a_hazards/zone_layers.py
+  - id: country-grid
+    description: >-
+      Countries of Africa south of the Sahara (FAO GAUL 2024, Algeria, Egypt, Libya, Morocco, Tunisia
+      and Western Sahara left out) rasterised on the 0.05° grid; cells outside them get no zone.
+    derived_from:
+      - title: FAO GAUL 2024 administrative boundaries, level 2
+        url: https://data.apps.fao.org/catalog/iso/60b23906-f21a-49ef-8424-f3645e70264e
+    code:
+      url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/scripts/zone_countries.py
+  - id: release-files
+    description: Cloud Optimized GeoTIFFs, legend tables and the file list with SHA-256 checksums.
+    code:
+      url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/scripts/export_layers.py
+
+data:
+  - name: cc4a-zones
+    description: "CC4A climate zone: warmth x 100 + dryness x 10 + rainy seasons. Legend: legend-cc4a-zones.csv."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/cc4a-zones.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/cc4a-zones.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 192438
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: gyga-zones
+    description: "Global Yield Gap Atlas climate zone code, rebuilt. Legend: legend-gyga-zones.csv."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/gyga-zones.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/gyga-zones.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 390740
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: warmth-bands
+    description: "Warmth band, 1 to 4. Legend: legend-warmth-bands.csv."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/warmth-bands.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/warmth-bands.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 70405
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: fao-aez8
+    description: "FAO agro-ecological zone, eight classes plus subtropics, 1 to 9. Legend: legend-fao-aez8.csv."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/fao-aez8.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/fao-aez8.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 77584
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: rainy-seasons
+    description: "Rainy seasons a year, 1 or 2. Legend: legend-rainy-seasons.csv."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/rainy-seasons.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/rainy-seasons.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 38492
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: degree-days
+    description: "Growing degree days above 0 °C a year (°C d)."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/degree-days.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/degree-days.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 2766437
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: rainfall
+    description: "Rainfall a year (mm)."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/rainfall.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/rainfall.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 3032410
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: reference-et
+    description: "Reference evapotranspiration a year, Hargreaves (mm)."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/reference-et.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/reference-et.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 2779643
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: aridity-index
+    description: "Rainfall over reference evapotranspiration."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/aridity-index.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/aridity-index.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 3115159
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: temperature-seasonality
+    description: "Standard deviation of the 12 monthly mean temperatures (°C)."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/temperature-seasonality.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/temperature-seasonality.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 2870476
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: growing-period
+    description: "Length of growing period a year (days)."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/growing-period.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/growing-period.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 2553262
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+  - name: elevation
+    description: "Mean height of the cell above sea level, ETOPO 2022 (m)."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/elevation.tif
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/elevation.tif
+        title: S3
+    media_type: image/tiff; application=geotiff; profile=cloud-optimized
+    file_size: 3203885
+    processing_steps:
+      [
+        source,
+        temperature-correction,
+        dekads,
+        rainy-seasons,
+        zone-values,
+        zone-classes,
+        country-grid,
+        release-files,
+      ]
+
+additional_assets:
+  - name: files
+    description: List of the twelve layers with what each holds, its unit, its legend and its SHA-256 checksum.
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/files.csv
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/files.csv
+        title: S3
+    media_type: text/csv
+    file_size: 1749
+    roles: [metadata, validation]
+  - name: legend-cc4a-zones
+    description: "Legend of cc4a-zones.tif: what each class code means."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-cc4a-zones.csv
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-cc4a-zones.csv
+        title: S3
+    media_type: text/csv
+    file_size: 3912
+    roles: [metadata, describedby]
+  - name: legend-fao-aez8
+    description: "Legend of fao-aez8.tif: what each class code means."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-fao-aez8.csv
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-fao-aez8.csv
+        title: S3
+    media_type: text/csv
+    file_size: 580
+    roles: [metadata, describedby]
+  - name: legend-gyga-zones
+    description: "Legend of gyga-zones.tif: what each class code means."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-gyga-zones.csv
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-gyga-zones.csv
+        title: S3
+    media_type: text/csv
+    file_size: 20885
+    roles: [metadata, describedby]
+  - name: legend-rainy-seasons
+    description: "Legend of rainy-seasons.tif: what each class code means."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-rainy-seasons.csv
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-rainy-seasons.csv
+        title: S3
+    media_type: text/csv
+    file_size: 61
+    roles: [metadata, describedby]
+  - name: legend-warmth-bands
+    description: "Legend of warmth-bands.tif: what each class code means."
+    locations:
+      - url: https://digital-atlas.s3.amazonaws.com/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-warmth-bands.csv
+        title: HTTPS
+      - url: s3://digital-atlas/domain=climate/type=agroclimatic-zones/source=chirps-chirts-era5/region=ssa/version=v2026.12/legend-warmth-bands.csv
+        title: S3
+    media_type: text/csv
+    file_size: 205
+    roles: [metadata, describedby]
+
+additional_links:
+  - title: Temperature level correction, cc4a-hazards decision 0010
+    rel: describedby
+    url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/docs/decisions/0010-correcting-the-temperature-level.md
+  - title: Minimum temperature offset, cc4a-hazards decision 0027
+    rel: describedby
+    url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/docs/decisions/0027-minimum-temperature-offset.md
+  - title: Method, tests and choice of zones, cc4a-hazards decision 0029
+    rel: describedby
+    url: https://github.com/CC4A-SSA/cc4a-hazards/blob/1751a608022b7ac42c60a69b5cd19cb00ed355ba/docs/decisions/0029-cc4a-climate-zones.md
+  - title: Earlier edition compared with, HarvestChoice AEZ for Africa south of the Sahara (2015)
+    rel: related
+    url: https://doi.org/10.7910/DVN/M7XIUB
+  - title: FAO GAEZ v5 agro-ecological zones (compared with)
+    rel: related
+    url: https://github.com/un-fao/gaezv5/wiki
+
+cdh:
+  domain: [climate, agricultural-production]
+  usage:
+    intended_uses:
+      - >-
+        grouping places with a similar climate for crops, to carry trial results, crop calendars,
+        practice evidence or model results from places where they were measured to similar places
+        where they were not
+      - >-
+        stratifying trials, surveys and monitoring so that each climate is sampled, and checking which
+        climates existing trials leave out
+      - >-
+        regional scoping and prioritisation of adaptation and agricultural investment by climate
+        type, across countries
+      - >-
+        comparing Africa's climate types with the rest of the world through the Global Yield Gap
+        Atlas's zone codes, and with the earlier HarvestChoice and FAO zone maps
+    not_recommended_for:
+      - use: Choosing a farm, a field or a single site, or advising a farmer on what to plant.
+        reason: >-
+          Each value is a 30-year average for a 5 km cell. It does not see slopes, valley bottoms,
+          soils, irrigation or the weather of a given year, all of which decide what grows on one
+          field. The zones support grouping over districts, regions and countries.
+        use_instead: >-
+          Local records, soil and weather information and local knowledge; these zones as the regional
+          picture.
+      - use: Reading a zone boundary as a real line on the ground.
+        reason: >-
+          The zones cut continuous climate gradients at chosen limits. Two cells either side of a
+          boundary can differ less than two cells inside one zone.
+        use_instead: >-
+          The continuous values published with the zones (degree days, aridity, growing period) where
+          a gradient matters.
+      - use: Treating the zones as a forecast or as the climate of the future.
+        reason: >-
+          They describe 1991 to 2020. Warming has already moved some places towards warmer classes and
+          will move more.
+        use_instead: Climate projections for future periods, with these zones as the baseline.
+      - use: Judging soil or land suitability from the zones.
+        reason: The zones are climate only; soil, terrain and land cover are not in them.
+        use_instead: FAO GAEZ v5, which adds soil and terrain, or soil maps.
